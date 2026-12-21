@@ -1,0 +1,1153 @@
+{
+ "version": "MX V2.2",
+ "fuel_costs": [
+  {
+   "model": "CP",
+   "electricity_supply_usd_mwh": 45.81211840855424,
+   "electricity_delivered_usd_mwh": 82.10255138470002,
+   "hydrogen_usd_kg": 2.623644980560695,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 130.5389672619625,
+   "renewable_jet_usd_l": 1.2583956444053188
+  },
+  {
+   "model": "REN",
+   "electricity_supply_usd_mwh": 45.81211840855424,
+   "electricity_delivered_usd_mwh": 82.01159966031301,
+   "hydrogen_usd_kg": 2.623644980560695,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 123.9885738534107,
+   "renewable_jet_usd_l": 1.1952498519468793
+  },
+  {
+   "model": "SDG",
+   "electricity_supply_usd_mwh": 45.81211840855424,
+   "electricity_delivered_usd_mwh": 82.10255138470002,
+   "hydrogen_usd_kg": 1.8424385465292052,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 114.34968831351448,
+   "renewable_jet_usd_l": 1.1023309953422797
+  },
+  {
+   "model": "HTG",
+   "electricity_supply_usd_mwh": 45.81211840855424,
+   "electricity_delivered_usd_mwh": 82.10255138470002,
+   "hydrogen_usd_kg": 1.764191668958933,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 117.74648849411368,
+   "renewable_jet_usd_l": 1.1350761490832557
+  },
+  {
+   "model": "FUSE",
+   "electricity_supply_usd_mwh": 51.808121171298,
+   "electricity_delivered_usd_mwh": 88.09855414744378,
+   "hydrogen_usd_kg": 2.859647649302289,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 136.04987708973,
+   "renewable_jet_usd_l": 1.311520815144997
+  },
+  {
+   "model": "FUSM",
+   "electricity_supply_usd_mwh": 49.747288100555636,
+   "electricity_delivered_usd_mwh": 86.03772107670142,
+   "hydrogen_usd_kg": 2.77853325963787,
+   "renewable_diesel_usd_mwh": 98.34599910594547,
+   "renewable_diesel_usd_l": 0.977559231113098,
+   "renewable_jet_usd_mwh": 121.52839370060994,
+   "renewable_jet_usd_l": 1.1715337152738798
+  }
+ ],
+ "comparators_2026": {
+  "diesel_2026_pretax_usd_l": 1.1269789481081405,
+  "gasoline_2026_pretax_usd_l": 0.6887951026043034,
+  "diesel_2026_pretax_usd_mwh": 113.3781637935755,
+  "gasoline_2026_pretax_usd_mwh": 77.47976407247508,
+  "jet_2026_usd_l": 0.9812123003767604,
+  "jet_2025_usd_l": 0.566084019448131,
+  "jet_model_counterfactual_usd_l": 0.75,
+  "saf_2026_usd_l": 2.472,
+  "jet_2026_usd_mwh": 101.78550833783821,
+  "saf_2026_usd_mwh": 256.4315352697095
+ },
+ "sdg": {
+  "gas_breakeven_usd_mmbtu": null,
+  "gas_full_pyrolysis_up_to_usd_mmbtu": 2.0,
+  "leak": [
+   {
+    "leak": 0.005,
+    "sdg_emissions_mt": 21.46924070695169,
+    "extra_vs_cp_mt": 0.7574805561257456,
+    "breakeven_carbon_usd_t": 5351.908007765716
+   },
+   {
+    "leak": 0.01,
+    "sdg_emissions_mt": 22.40478814401516,
+    "extra_vs_cp_mt": 1.6930279931892152,
+    "breakeven_carbon_usd_t": 2394.5063344284167
+   },
+   {
+    "leak": 0.015,
+    "sdg_emissions_mt": 23.349833524602115,
+    "extra_vs_cp_mt": 2.6380733737761695,
+    "breakeven_carbon_usd_t": 1536.714745827297
+   },
+   {
+    "leak": 0.02,
+    "sdg_emissions_mt": 24.304522225399143,
+    "extra_vs_cp_mt": 3.592762074573198,
+    "breakeven_carbon_usd_t": 1128.3703651703117
+   },
+   {
+    "leak": 0.023,
+    "sdg_emissions_mt": 24.88202583048721,
+    "extra_vs_cp_mt": 4.170265679661263,
+    "breakeven_carbon_usd_t": 972.1122262851841
+   },
+   {
+    "leak": 0.03,
+    "sdg_emissions_mt": 26.243426081657017,
+    "extra_vs_cp_mt": 5.531665930831071,
+    "breakeven_carbon_usd_t": 732.86534377667
+   },
+   {
+    "leak": 0.04,
+    "sdg_emissions_mt": 28.222723768253605,
+    "extra_vs_cp_mt": 7.5109636174276595,
+    "breakeven_carbon_usd_t": 539.7398337344897
+   },
+   {
+    "leak": 0.05,
+    "sdg_emissions_mt": 30.243690879831167,
+    "extra_vs_cp_mt": 9.531930729005222,
+    "breakeven_carbon_usd_t": 425.3037888452311
+   }
+  ]
+ },
+ "cp_with_solar_heat": {
+  "cost_bn": 33.66987375069097,
+  "emissions_mt": 20.41399916831141
+ },
+ "pyrolysis_frontier": [
+  {
+   "pyro_h2_mt": 0.0,
+   "gas_bcfd": 0.0,
+   "cost_bn": 33.66987375069097,
+   "saving_vs_cp_bn": 0.450389748845069,
+   "emissions_mt": 20.41399916831141,
+   "carbon_mt": 0.0,
+   "carbon_revenue_bn": 0.0,
+   "marginal_saving_usd_kg": null,
+   "marginal_usd_per_t_co2e": null
+  },
+  {
+   "pyro_h2_mt": 0.07576592137766627,
+   "gas_bcfd": 0.04389930565467416,
+   "cost_bn": 32.752429498879394,
+   "saving_vs_cp_bn": 1.367834000656643,
+   "emissions_mt": 20.637400501420203,
+   "carbon_mt": 0.22729776413299882,
+   "carbon_revenue_bn": 0.8718932923989965,
+   "marginal_saving_usd_kg": 12.108930177704028,
+   "marginal_usd_per_t_co2e": 4106.708939667755
+  },
+  {
+   "pyro_h2_mt": 0.15153184275533255,
+   "gas_bcfd": 0.08779861130934832,
+   "cost_bn": 32.02498524706782,
+   "saving_vs_cp_bn": 2.095278252468219,
+   "emissions_mt": 20.86080183452899,
+   "carbon_mt": 0.45459552826599764,
+   "carbon_revenue_bn": 1.5537865847979928,
+   "marginal_saving_usd_kg": 9.601206434031527,
+   "marginal_usd_per_t_co2e": 3256.221624502775
+  },
+  {
+   "pyro_h2_mt": 0.22729776413299885,
+   "gas_bcfd": 0.1316979169640225,
+   "cost_bn": 31.652516909294135,
+   "saving_vs_cp_bn": 2.4677465902419016,
+   "emissions_mt": 21.08420316763778,
+   "carbon_mt": 0.6818932923989965,
+   "carbon_revenue_bn": 1.880703963159097,
+   "marginal_saving_usd_kg": 4.916040496848966,
+   "marginal_usd_per_t_co2e": 1667.2610346165486
+  },
+  {
+   "pyro_h2_mt": 0.3030636855106651,
+   "gas_bcfd": 0.17559722261869665,
+   "cost_bn": 31.402397962161864,
+   "saving_vs_cp_bn": 2.7178655373741734,
+   "emissions_mt": 21.30760450074657,
+   "carbon_mt": 0.9091910565319953,
+   "carbon_revenue_bn": 2.085271950878796,
+   "marginal_saving_usd_kg": 3.3012064340314367,
+   "marginal_usd_per_t_co2e": 1119.5946937813112
+  },
+  {
+   "pyro_h2_mt": 0.37882960688833134,
+   "gas_bcfd": 0.21949652827337082,
+   "cost_bn": 31.15227901502959,
+   "saving_vs_cp_bn": 2.9679844845064487,
+   "emissions_mt": 21.53100583385536,
+   "carbon_mt": 1.1364888206649941,
+   "carbon_revenue_bn": 2.2898399385984947,
+   "marginal_saving_usd_kg": 3.3012064340314837,
+   "marginal_usd_per_t_co2e": 1119.5946937813271
+  },
+  {
+   "pyro_h2_mt": 0.4545955282659977,
+   "gas_bcfd": 0.263395833928045,
+   "cost_bn": 30.99905336029631,
+   "saving_vs_cp_bn": 3.1212101392397287,
+   "emissions_mt": 21.75440716696415,
+   "carbon_mt": 1.363786584797993,
+   "carbon_revenue_bn": 2.3975146339191973,
+   "marginal_saving_usd_kg": 2.0223558553390277,
+   "marginal_usd_per_t_co2e": 685.8761879395944
+  },
+  {
+   "pyro_h2_mt": 0.5303614496436639,
+   "gas_bcfd": 0.30729513958271915,
+   "cost_bn": 30.862583295230532,
+   "saving_vs_cp_bn": 3.2576802043055046,
+   "emissions_mt": 21.977808500072943,
+   "carbon_mt": 1.5910843489309918,
+   "carbon_revenue_bn": 2.4884337395723968,
+   "marginal_saving_usd_kg": 1.8012064340314835,
+   "marginal_usd_per_t_co2e": 610.8739959905126
+  },
+  {
+   "pyro_h2_mt": 0.6061273710213302,
+   "gas_bcfd": 0.3511944452373933,
+   "cost_bn": 30.77656314860651,
+   "saving_vs_cp_bn": 3.3437003509295273,
+   "emissions_mt": 22.201209833181732,
+   "carbon_mt": 1.8183821130639906,
+   "carbon_revenue_bn": 2.5289029267838394,
+   "marginal_saving_usd_kg": 1.135340863806602,
+   "marginal_usd_per_t_co2e": 385.0475976440731
+  },
+  {
+   "pyro_h2_mt": 0.6818932923989964,
+   "gas_bcfd": 0.3950937508920675,
+   "cost_bn": 30.717374323345958,
+   "saving_vs_cp_bn": 3.4028891761900795,
+   "emissions_mt": 22.42461116629052,
+   "carbon_mt": 2.0456798771969895,
+   "carbon_revenue_bn": 2.5425407926318195,
+   "marginal_saving_usd_kg": 0.7812064340314273,
+   "marginal_usd_per_t_co2e": 264.94392149275603
+  },
+  {
+   "pyro_h2_mt": 0.7576592137766627,
+   "gas_bcfd": 0.43899305654674164,
+   "cost_bn": 30.658185498085395,
+   "saving_vs_cp_bn": 3.4620780014506423,
+   "emissions_mt": 22.64801249939931,
+   "carbon_mt": 2.2729776413299883,
+   "carbon_revenue_bn": 2.556178658479799,
+   "marginal_saving_usd_kg": 0.781206434031568,
+   "marginal_usd_per_t_co2e": 264.9439214928037
+  },
+  {
+   "pyro_h2_mt": 0.833425135154329,
+   "gas_bcfd": 0.4828923622014158,
+   "cost_bn": 30.598996672824843,
+   "saving_vs_cp_bn": 3.5212668267111944,
+   "emissions_mt": 22.8714138325081,
+   "carbon_mt": 2.500275405462987,
+   "carbon_revenue_bn": 2.569816524327779,
+   "marginal_saving_usd_kg": 0.7812064340314262,
+   "marginal_usd_per_t_co2e": 264.94392149275603
+  },
+  {
+   "pyro_h2_mt": 0.9091910565319954,
+   "gas_bcfd": 0.52679166785609,
+   "cost_bn": 30.539807847564283,
+   "saving_vs_cp_bn": 3.5804556519717536,
+   "emissions_mt": 23.09481516561689,
+   "carbon_mt": 2.727573169595986,
+   "carbon_revenue_bn": 2.5834543901757594,
+   "marginal_saving_usd_kg": 0.78120643403152,
+   "marginal_usd_per_t_co2e": 264.9439214927878
+  },
+  {
+   "pyro_h2_mt": 0.9849569779096615,
+   "gas_bcfd": 0.570690973510764,
+   "cost_bn": 30.480619022303728,
+   "saving_vs_cp_bn": 3.6396444772323093,
+   "emissions_mt": 23.31821649872568,
+   "carbon_mt": 2.9548709337289845,
+   "carbon_revenue_bn": 2.597092256023739,
+   "marginal_saving_usd_kg": 0.7812064340314754,
+   "marginal_usd_per_t_co2e": 264.94392149277195
+  },
+  {
+   "pyro_h2_mt": 1.0607228992873279,
+   "gas_bcfd": 0.6145902791654383,
+   "cost_bn": 30.42143019704317,
+   "saving_vs_cp_bn": 3.6988333024928686,
+   "emissions_mt": 23.54161783183447,
+   "carbon_mt": 3.1821686978619836,
+   "carbon_revenue_bn": 2.6107301218717187,
+   "marginal_saving_usd_kg": 0.78120643403152,
+   "marginal_usd_per_t_co2e": 264.9439214927878
+  },
+  {
+   "pyro_h2_mt": 1.1364888206649941,
+   "gas_bcfd": 0.6584895848201124,
+   "cost_bn": 30.36224137178262,
+   "saving_vs_cp_bn": 3.758022127753417,
+   "emissions_mt": 23.76501916494326,
+   "carbon_mt": 3.4094664619949824,
+   "carbon_revenue_bn": 2.6243679877196993,
+   "marginal_saving_usd_kg": 0.7812064340313805,
+   "marginal_usd_per_t_co2e": 264.9439214927359
+  },
+  {
+   "pyro_h2_mt": 1.2122547420426604,
+   "gas_bcfd": 0.7023888904747866,
+   "cost_bn": 30.303052546522057,
+   "saving_vs_cp_bn": 3.81721095301398,
+   "emissions_mt": 23.988420498052047,
+   "carbon_mt": 3.636764226127981,
+   "carbon_revenue_bn": 2.638005853567679,
+   "marginal_saving_usd_kg": 0.781206434031568,
+   "marginal_usd_per_t_co2e": 264.94392149280793
+  },
+  {
+   "pyro_h2_mt": 1.2880206634203266,
+   "gas_bcfd": 0.7462881961294607,
+   "cost_bn": 30.2438637212615,
+   "saving_vs_cp_bn": 3.8763997782745356,
+   "emissions_mt": 24.21182183116084,
+   "carbon_mt": 3.86406199026098,
+   "carbon_revenue_bn": 2.6516437194156586,
+   "marginal_saving_usd_kg": 0.7812064340314743,
+   "marginal_usd_per_t_co2e": 264.9439214927677
+  },
+  {
+   "pyro_h2_mt": 1.3637865847979929,
+   "gas_bcfd": 0.790187501784135,
+   "cost_bn": 30.184674896000946,
+   "saving_vs_cp_bn": 3.9355886035350913,
+   "emissions_mt": 24.43522316426963,
+   "carbon_mt": 4.091359754393979,
+   "carbon_revenue_bn": 2.6652815852636387,
+   "marginal_saving_usd_kg": 0.7812064340314743,
+   "marginal_usd_per_t_co2e": 264.94392149277195
+  },
+  {
+   "pyro_h2_mt": 1.439552506175659,
+   "gas_bcfd": 0.834086807438809,
+   "cost_bn": 30.12548607074039,
+   "saving_vs_cp_bn": 3.994777428795647,
+   "emissions_mt": 24.65862449737842,
+   "carbon_mt": 4.318657518526978,
+   "carbon_revenue_bn": 2.6789194511116188,
+   "marginal_saving_usd_kg": 0.7812064340314743,
+   "marginal_usd_per_t_co2e": 264.94392149277195
+  },
+  {
+   "pyro_h2_mt": 1.5153184275533254,
+   "gas_bcfd": 0.8779861130934833,
+   "cost_bn": 30.06629724547983,
+   "saving_vs_cp_bn": 4.053966254056206,
+   "emissions_mt": 24.88202583048721,
+   "carbon_mt": 4.5459552826599765,
+   "carbon_revenue_bn": 2.692557316959599,
+   "marginal_saving_usd_kg": 0.7812064340315211,
+   "marginal_usd_per_t_co2e": 264.9439214927878
+  }
+ ],
+ "diesel": {
+  "rows": [
+   {
+    "item": "Fossil diesel, retail (Nov 2026)",
+    "usd_l": 1.3537661503247633,
+    "mxn_l": 26.97,
+    "rel_pretax": 1.2012346393846403,
+    "rel_retail": 1.0
+   },
+   {
+    "item": "Fossil diesel, net of VAT and IEPS",
+    "usd_l": 1.1269789481081405,
+    "mxn_l": 22.451899999999995,
+    "rel_pretax": 1.0,
+    "rel_retail": 0.8324768261030774
+   },
+   {
+    "item": "Renewable diesel substitute, CP, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, CP, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable diesel substitute, REN, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, REN, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable diesel substitute, SDG, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, SDG, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable diesel substitute, HTG, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, HTG, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable diesel substitute, FUSE, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, FUSE, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable diesel substitute, FUSM, pre-tax",
+    "usd_l": 0.977559231113098,
+    "mxn_l": 19.47513051408136,
+    "rel_pretax": 0.8674156981850696,
+    "rel_retail": 0.7221034673370916
+   },
+   {
+    "item": "Renewable diesel substitute, FUSM, with VAT and IEPS",
+    "usd_l": 1.1804392786105138,
+    "mxn_l": 23.516947396334377,
+    "rel_pretax": 1.0474368492793207,
+    "rel_retail": 0.8719669038314564
+   },
+   {
+    "item": "Renewable substitute delivered, low margins, pre-tax",
+    "usd_l": 1.0779497502324724,
+    "mxn_l": 21.47513051408136,
+    "rel_pretax": 0.9564950188661702,
+    "rel_retail": 0.7962599374891124
+   },
+   {
+    "item": "Renewable substitute delivered, low margins, with VAT and IEPS",
+    "usd_l": 1.296892280788988,
+    "mxn_l": 25.836947396334377,
+    "rel_pretax": 1.1507688612693974,
+    "rel_retail": 0.9579884092078005
+   },
+   {
+    "item": "Renewable substitute delivered, central margins, pre-tax",
+    "usd_l": 1.1547484973587938,
+    "mxn_l": 23.005130514081362,
+    "rel_pretax": 1.0246406991872121,
+    "rel_retail": 0.8529896371554083
+   },
+   {
+    "item": "Renewable substitute delivered, central margins, with VAT and IEPS",
+    "usd_l": 1.385978827455521,
+    "mxn_l": 27.61174739633438,
+    "rel_pretax": 1.229817850441806,
+    "rel_retail": 1.0237948608207037
+   },
+   {
+    "item": "Renewable substitute delivered, high margins, pre-tax",
+    "usd_l": 1.2631702580077182,
+    "mxn_l": 25.165130514081362,
+    "rel_pretax": 1.1208463655228007,
+    "rel_retail": 0.9330786249195908
+   },
+   {
+    "item": "Renewable substitute delivered, high margins, with VAT and IEPS",
+    "usd_l": 1.5117480698082733,
+    "mxn_l": 30.11734739633438,
+    "rel_pretax": 1.3414164233910888,
+    "rel_retail": 1.1166980866271554
+   }
+  ],
+  "ieps_mxn_l": 0.7981,
+  "vat": 0.16,
+  "fx": 19.9222,
+  "retail_usd_l": 1.3537661503247633,
+  "pretax_usd_l": 1.1269789481081405,
+  "headroom_mxn_l": 2.976769485918634,
+  "petroleum_spend_bn": {
+   "gasoline": 45.188450571631805,
+   "lpg": 1.595449318795023,
+   "diesel": 37.82875352176769,
+   "jet": 5.573997233748272,
+   "fueloil": 0.06600108024691358,
+   "gas": 0.143846508
+  },
+  "diesel_share_of_spend": 0.41847587307823525,
+  "diesel_twh": 333.651139302639,
+  "diesel_bn_litres": 33.56651300831379
+ },
+ "prospective_emissions": [
+  {
+   "model": "CP",
+   "case": "present",
+   "electricity": 9.740632096238544,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 20.711760150825945,
+   "total_with_eol_carbon": 20.711760150825945,
+   "total_all_carbon_oxidized": 20.711760150825945,
+   "total_liquids_unchanged": 20.711760150825945,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "CP",
+   "case": "partial",
+   "electricity": 5.961728593766606,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.969800997709465,
+   "total_with_eol_carbon": 14.969800997709465,
+   "total_all_carbon_oxidized": 14.969800997709465,
+   "total_liquids_unchanged": 16.932856648354008,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "CP",
+   "case": "deep",
+   "electricity": 2.1828250912946685,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 9.227841844592984,
+   "total_with_eol_carbon": 9.227841844592984,
+   "total_all_carbon_oxidized": 9.227841844592984,
+   "total_liquids_unchanged": 13.15395314588207,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "REN",
+   "case": "present",
+   "electricity": 9.582888634580648,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.0,
+   "total": 19.64984068916805,
+   "total_with_eol_carbon": 19.64984068916805,
+   "total_all_carbon_oxidized": 19.64984068916805,
+   "total_liquids_unchanged": 19.64984068916805,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "REN",
+   "case": "partial",
+   "electricity": 5.943692325427307,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.0,
+   "total": 14.047588729370165,
+   "total_with_eol_carbon": 14.047588729370165,
+   "total_all_carbon_oxidized": 14.047588729370165,
+   "total_liquids_unchanged": 16.01064438001471,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "REN",
+   "case": "deep",
+   "electricity": 2.304496016273964,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.0,
+   "total": 8.445336769572279,
+   "total_with_eol_carbon": 8.445336769572279,
+   "total_all_carbon_oxidized": 8.445336769572279,
+   "total_liquids_unchanged": 12.371448070861366,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "SDG",
+   "case": "present",
+   "electricity": 8.029759478544328,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 24.88202583048721,
+   "total_with_eol_carbon": 29.827617632308204,
+   "total_all_carbon_oxidized": 41.55052853357379,
+   "total_liquids_unchanged": 24.88202583048721,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "SDG",
+   "case": "partial",
+   "electricity": 4.977894743095673,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 19.86710544439401,
+   "total_with_eol_carbon": 24.812697246215006,
+   "total_all_carbon_oxidized": 36.53560814748059,
+   "total_liquids_unchanged": 21.830161095038555,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "SDG",
+   "case": "deep",
+   "electricity": 1.9260300076470176,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.852185058300813,
+   "total_with_eol_carbon": 19.797776860121807,
+   "total_all_carbon_oxidized": 31.520687761387393,
+   "total_liquids_unchanged": 18.778296359589902,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTG",
+   "case": "present",
+   "electricity": 7.922323117645073,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 24.774589469587955,
+   "total_with_eol_carbon": 29.72018127140895,
+   "total_all_carbon_oxidized": 41.44309217267454,
+   "total_liquids_unchanged": 24.774589469587955,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTG",
+   "case": "partial",
+   "electricity": 4.9074945456083405,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 19.79670524690668,
+   "total_with_eol_carbon": 24.742297048727675,
+   "total_all_carbon_oxidized": 36.46520794999326,
+   "total_liquids_unchanged": 21.759760897551224,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTG",
+   "case": "deep",
+   "electricity": 1.8926659735716083,
+   "pyrolysis_h2": 5.88113829735548,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.818821024225404,
+   "total_with_eol_carbon": 19.7644128260464,
+   "total_all_carbon_oxidized": 31.487323727311985,
+   "total_liquids_unchanged": 18.74493232551449,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSE",
+   "case": "present",
+   "electricity": 9.31741847474092,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 20.288546529328322,
+   "total_with_eol_carbon": 20.288546529328322,
+   "total_all_carbon_oxidized": 20.288546529328322,
+   "total_liquids_unchanged": 20.288546529328322,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSE",
+   "case": "partial",
+   "electricity": 5.711703698277633,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.719776102220491,
+   "total_with_eol_carbon": 14.719776102220491,
+   "total_all_carbon_oxidized": 14.719776102220491,
+   "total_liquids_unchanged": 16.682831752865035,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSE",
+   "case": "deep",
+   "electricity": 2.1059889218143444,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 9.15100567511266,
+   "total_with_eol_carbon": 9.15100567511266,
+   "total_all_carbon_oxidized": 9.15100567511266,
+   "total_liquids_unchanged": 13.077116976401747,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSM",
+   "case": "present",
+   "electricity": 9.21015032386092,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 20.181278378448322,
+   "total_with_eol_carbon": 20.181278378448322,
+   "total_all_carbon_oxidized": 20.181278378448322,
+   "total_liquids_unchanged": 20.181278378448322,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSM",
+   "case": "partial",
+   "electricity": 5.644016962791277,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.652089366734135,
+   "total_with_eol_carbon": 14.652089366734135,
+   "total_all_carbon_oxidized": 14.652089366734135,
+   "total_liquids_unchanged": 16.61514501737868,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "FUSM",
+   "case": "deep",
+   "electricity": 2.077883601721631,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 9.122900355019947,
+   "total_with_eol_carbon": 9.122900355019947,
+   "total_all_carbon_oxidized": 9.122900355019947,
+   "total_liquids_unchanged": 13.049011656309034,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "CPCSP",
+   "case": "present",
+   "electricity": 9.442871113724008,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 20.41399916831141,
+   "total_with_eol_carbon": 20.41399916831141,
+   "total_all_carbon_oxidized": 20.41399916831141,
+   "total_liquids_unchanged": 20.41399916831141,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "CPCSP",
+   "case": "partial",
+   "electricity": 5.798177282267028,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.806249686209886,
+   "total_with_eol_carbon": 14.806249686209886,
+   "total_all_carbon_oxidized": 14.806249686209886,
+   "total_liquids_unchanged": 16.76930533685443,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "CPCSP",
+   "case": "deep",
+   "electricity": 2.1534834508100476,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 9.198500204108363,
+   "total_with_eol_carbon": 9.198500204108363,
+   "total_all_carbon_oxidized": 9.198500204108363,
+   "total_liquids_unchanged": 13.12461150539745,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTGE",
+   "case": "present",
+   "electricity": 9.186029695225375,
+   "pyrolysis_h2": 0.0,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 20.15715774981278,
+   "total_with_eol_carbon": 20.15715774981278,
+   "total_all_carbon_oxidized": 20.15715774981278,
+   "total_liquids_unchanged": 20.15715774981278,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTGE",
+   "case": "partial",
+   "electricity": 5.645099232836302,
+   "pyrolysis_h2": 0.0,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 14.653171636779161,
+   "total_with_eol_carbon": 14.653171636779161,
+   "total_all_carbon_oxidized": 14.653171636779161,
+   "total_liquids_unchanged": 16.616227287423705,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "HTGE",
+   "case": "deep",
+   "electricity": 2.10416877044723,
+   "pyrolysis_h2": 0.0,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 9.149185523745546,
+   "total_with_eol_carbon": 9.149185523745546,
+   "total_all_carbon_oxidized": 9.149185523745546,
+   "total_liquids_unchanged": 13.075296825034632,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "LC",
+   "case": "present",
+   "electricity": 7.922323117645073,
+   "pyrolysis_h2": 4.348945991470385,
+   "liquids": 10.066952054587402,
+   "residual_gas": 0.9041760000000002,
+   "total": 23.24239716370286,
+   "total_with_eol_carbon": 28.187988965523857,
+   "total_all_carbon_oxidized": 39.91089986678944,
+   "total_liquids_unchanged": 23.24239716370286,
+   "liq_fertilizer_production": 1.208034246550488,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 2.0133904109174803,
+   "liq_process_energy": 3.0200856163762206,
+   "liq_facility_manufacturing": 1.0066952054587401,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "LC",
+   "case": "partial",
+   "electricity": 4.9074945456083405,
+   "pyrolysis_h2": 4.348945991470385,
+   "liquids": 8.103896403942858,
+   "residual_gas": 0.9041760000000002,
+   "total": 18.264512941021586,
+   "total_with_eol_carbon": 23.21010474284258,
+   "total_all_carbon_oxidized": 34.93301564410817,
+   "total_liquids_unchanged": 20.227568591666127,
+   "liq_fertilizer_production": 0.9060256849128661,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.6107123287339844,
+   "liq_process_energy": 1.9630556506445436,
+   "liq_facility_manufacturing": 0.8053561643669922,
+   "liq_land_use_change": 1.0066952054587401
+  },
+  {
+   "model": "LC",
+   "case": "deep",
+   "electricity": 1.8926659735716083,
+   "pyrolysis_h2": 4.348945991470385,
+   "liquids": 6.140840753298315,
+   "residual_gas": 0.9041760000000002,
+   "total": 13.286628718340308,
+   "total_with_eol_carbon": 18.232220520161306,
+   "total_all_carbon_oxidized": 29.95513142142689,
+   "total_liquids_unchanged": 17.212740019629393,
+   "liq_fertilizer_production": 0.604017123275244,
+   "liq_field_n2o": 1.8120513698257323,
+   "liq_harvest_haulage": 1.208034246550488,
+   "liq_process_energy": 0.9060256849128662,
+   "liq_facility_manufacturing": 0.604017123275244,
+   "liq_land_use_change": 1.0066952054587401
+  }
+ ],
+ "petroleum_emissions_mt": 340.51734774579,
+ "fusion_grid_best": {
+  "45.0": {
+   "best_share": 0.3,
+   "change_vs_cp_bn": -1.5605004788899137,
+   "change_at_10pct": -0.9030146705060815,
+   "change_at_30pct": -1.5605004788899137
+  },
+  "65.0": {
+   "best_share": 0.15,
+   "change_vs_cp_bn": -0.20406417695350854,
+   "change_at_10pct": -0.1801399880351937,
+   "change_at_30pct": 0.3775080988265671
+  },
+  "80.0": {
+   "best_share": 0.0,
+   "change_vs_cp_bn": 0.0,
+   "change_at_10pct": 0.36201602381797215,
+   "change_at_30pct": 1.831014532113926
+  },
+  "100.0": {
+   "best_share": 0.0,
+   "change_vs_cp_bn": 0.0,
+   "change_at_10pct": 1.0848907062888458,
+   "change_at_30pct": 3.769023109830414
+  },
+  "122.5": {
+   "best_share": 0.0,
+   "change_vs_cp_bn": 0.0,
+   "change_at_10pct": 1.8981247240685946,
+   "change_at_30pct": 5.949282759761459
+  },
+  "145.0": {
+   "best_share": 0.0,
+   "change_vs_cp_bn": 0.0,
+   "change_at_10pct": 2.7113587418483434,
+   "change_at_30pct": 8.12954240969249
+  }
+ },
+ "fusion": {
+  "CP": {
+   "any_below": 65.0,
+   "full_cap_below": 50.0,
+   "cap_gw": 11.90881226205988
+  },
+  "SDG": {
+   "any_below": 65.0,
+   "full_cap_below": 50.0,
+   "cap_gw": 9.870145812497082
+  }
+ },
+ "sargassum": {
+  "breakeven": {
+   "Mexico2026_CP": {
+    "first_used_usd_t_wet": 46,
+    "full_cap_usd_t_wet": 46
+   },
+   "Mexico2026_REN": {
+    "first_used_usd_t_wet": 46,
+    "full_cap_usd_t_wet": 46
+   },
+   "Mexico2026_SDG": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Mexico2026_HTG": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Mexico2026_FUSE": {
+    "first_used_usd_t_wet": 48,
+    "full_cap_usd_t_wet": 48
+   },
+   "Mexico2026_FUSM": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Mexico_CP": {
+    "first_used_usd_t_wet": 46,
+    "full_cap_usd_t_wet": 46
+   },
+   "Mexico_REN": {
+    "first_used_usd_t_wet": 46,
+    "full_cap_usd_t_wet": 46
+   },
+   "Mexico_SDG": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Mexico_HTG": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Mexico_FUSE": {
+    "first_used_usd_t_wet": 48,
+    "full_cap_usd_t_wet": 48
+   },
+   "Mexico_FUSM": {
+    "first_used_usd_t_wet": 44,
+    "full_cap_usd_t_wet": 44
+   },
+   "Caribbean_CP": {
+    "first_used_usd_t_wet": 76,
+    "full_cap_usd_t_wet": 76
+   },
+   "Caribbean_REN": {
+    "first_used_usd_t_wet": 76,
+    "full_cap_usd_t_wet": 76
+   },
+   "Caribbean_SDG": {
+    "first_used_usd_t_wet": 74,
+    "full_cap_usd_t_wet": 74
+   },
+   "Caribbean_HTG": {
+    "first_used_usd_t_wet": 74,
+    "full_cap_usd_t_wet": 74
+   },
+   "Caribbean_FUSE": {
+    "first_used_usd_t_wet": 78,
+    "full_cap_usd_t_wet": 78
+   },
+   "Caribbean_FUSM": {
+    "first_used_usd_t_wet": 74,
+    "full_cap_usd_t_wet": 74
+   }
+  },
+  "central_credit_usd_t_wet": 6.3,
+  "transport_only_usd_t_wet": 12.0,
+  "qroo_public_usd_t_wet": 833.3823426257131,
+  "qroo_2026_all_usd_t_wet": 1378.0133952196875,
+  "hotel_usd_t_wet": [
+   38.0,
+   170.0
+  ],
+  "collected_2026_mt_dry": 0.02819358
+ }
+}

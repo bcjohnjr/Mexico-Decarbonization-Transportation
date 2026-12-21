@@ -1,0 +1,7 @@
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.0.5
+pillow>=10
+# weather pre-processing only (mx3_weather.py, mx3_calibrate.py):
+pvlib==0.16.2

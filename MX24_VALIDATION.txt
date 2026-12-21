@@ -1,0 +1,459 @@
+PASS  2023 demand reproduces SENER BNE 2023 transport total within 0.1%  713.3 TWh (with electric transport) vs 713.3
+PASS  LC cost reproduces stored value  30.2990
+PASS  LC liquids >= demand  
+PASS  LC jet share met  
+PASS  LC biomass tiers within caps  
+PASS  LC hemp within 0.6 Mha  
+PASS  LC agrifood allocation equals heat sold  1.104 TWh
+PASS  LC heat sold <= hub reject heat and <= market  
+PASS  LC nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  NNN cost reproduces stored value  30.5225
+PASS  NNN liquids >= demand  
+PASS  NNN jet share met  
+PASS  NNN biomass tiers within caps  
+PASS  NNN hemp within 0.6 Mha  
+PASS  NNN builds no new nuclear  
+PASS  NNN agrifood allocation equals heat sold  0.000 TWh
+PASS  NNN heat sold <= hub reject heat and <= market  
+PASS  NNN nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  RE100 cost reproduces stored value  34.4151
+PASS  RE100 liquids >= demand  
+PASS  RE100 jet share met  
+PASS  RE100 biomass tiers within caps  
+PASS  RE100 hemp within 0.6 Mha  
+PASS  RE100 builds no new nuclear  
+PASS  RE100 retires Laguna Verde  
+PASS  RE100 uses no gas pyrolysis  
+PASS  RE100 agrifood allocation equals heat sold  0.000 TWh
+PASS  RE100 heat sold <= hub reject heat and <= market  
+PASS  RE100 nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  NUC50 cost reproduces stored value  37.2566
+PASS  NUC50 liquids >= demand  
+PASS  NUC50 jet share met  
+PASS  NUC50 biomass tiers within caps  
+PASS  NUC50 hemp within 0.6 Mha  
+PASS  NUC50 nuclear share >= 0.5  
+PASS  NUC50 agrifood allocation equals heat sold  1.104 TWh
+PASS  NUC50 heat sold <= hub reject heat and <= market  
+PASS  NUC50 nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  SOV cost reproduces stored value  33.8331
+PASS  SOV liquids >= demand  
+PASS  SOV jet share met  
+PASS  SOV biomass tiers within caps  
+PASS  SOV hemp within 0.6 Mha  
+PASS  SOV uses no gas pyrolysis  
+PASS  SOV agrifood allocation equals heat sold  1.104 TWh
+PASS  SOV heat sold <= hub reject heat and <= market  
+PASS  SOV nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  SF cost reproduces stored value  44.6930
+PASS  SF liquids >= demand  
+PASS  SF jet share met  
+PASS  SF biomass tiers within caps  
+PASS  SF hemp within 0.6 Mha  
+PASS  SF uses no gas pyrolysis  
+PASS  SF nuclear share >= 0.5  
+PASS  SF agrifood allocation equals heat sold  0.000 TWh
+PASS  SF heat sold <= hub reject heat and <= market  
+PASS  SF nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  DES cost reproduces stored value  38.2284
+PASS  DES liquids >= demand  
+PASS  DES jet share met  
+PASS  DES biomass tiers within caps  
+PASS  DES hemp within 0.6 Mha  
+PASS  DES agrifood allocation equals heat sold  0.552 TWh
+PASS  DES heat sold <= hub reject heat and <= market  
+PASS  DES nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  NEWGEN cost reproduces stored value  31.9176
+PASS  NEWGEN liquids >= demand  
+PASS  NEWGEN jet share met  
+PASS  NEWGEN biomass tiers within caps  
+PASS  NEWGEN hemp within 0.6 Mha  
+PASS  NEWGEN retires Laguna Verde  
+PASS  NEWGEN agrifood allocation equals heat sold  1.104 TWh
+PASS  NEWGEN heat sold <= hub reject heat and <= market  
+PASS  NEWGEN nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  NNN_NEWGEN cost reproduces stored value  32.7931
+PASS  NNN_NEWGEN liquids >= demand  
+PASS  NNN_NEWGEN jet share met  
+PASS  NNN_NEWGEN biomass tiers within caps  
+PASS  NNN_NEWGEN hemp within 0.6 Mha  
+PASS  NNN_NEWGEN builds no new nuclear  
+PASS  NNN_NEWGEN retires Laguna Verde  
+PASS  NNN_NEWGEN agrifood allocation equals heat sold  0.000 TWh
+PASS  NNN_NEWGEN heat sold <= hub reject heat and <= market  
+PASS  NNN_NEWGEN nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  MODAL cost reproduces stored value  34.6442
+PASS  MODAL liquids >= demand  
+PASS  MODAL jet share met  
+PASS  MODAL biomass tiers within caps  
+PASS  MODAL hemp within 0.6 Mha  
+PASS  MODAL agrifood allocation equals heat sold  1.104 TWh
+PASS  MODAL heat sold <= hub reject heat and <= market  
+PASS  MODAL nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  JETQ cost reproduces stored value  33.4884
+PASS  JETQ liquids >= demand  
+PASS  JETQ jet share met  
+PASS  JETQ biomass tiers within caps  
+PASS  JETQ hemp within 0.6 Mha  
+PASS  JETQ agrifood allocation equals heat sold  1.104 TWh
+PASS  JETQ heat sold <= hub reject heat and <= market  
+PASS  JETQ nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  CP cost reproduces stored value  34.1203
+PASS  CP liquids >= demand  
+PASS  CP jet share met  
+PASS  CP biomass tiers within caps  
+PASS  CP hemp within 0.6 Mha  
+PASS  CP builds no new nuclear  
+PASS  CP uses no gas pyrolysis  
+PASS  CP agrifood allocation equals heat sold  0.000 TWh
+PASS  CP heat sold <= hub reject heat and <= market  
+PASS  CP nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  SDG cost reproduces stored value  30.0663
+PASS  SDG liquids >= demand  
+PASS  SDG jet share met  
+PASS  SDG biomass tiers within caps  
+PASS  SDG hemp within 0.6 Mha  
+PASS  SDG builds no new nuclear  
+PASS  SDG agrifood allocation equals heat sold  0.000 TWh
+PASS  SDG heat sold <= hub reject heat and <= market  
+PASS  SDG nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  FUSE cost reproduces stored value  36.0184
+PASS  FUSE liquids >= demand  
+PASS  FUSE jet share met  
+PASS  FUSE biomass tiers within caps  
+PASS  FUSE hemp within 0.6 Mha  
+PASS  FUSE builds no new nuclear  
+PASS  FUSE uses no gas pyrolysis  
+PASS  FUSE agrifood allocation equals heat sold  0.000 TWh
+PASS  FUSE heat sold <= hub reject heat and <= market  
+PASS  FUSE nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  FUSM cost reproduces stored value  34.4978
+PASS  FUSM liquids >= demand  
+PASS  FUSM jet share met  
+PASS  FUSM biomass tiers within caps  
+PASS  FUSM hemp within 0.6 Mha  
+PASS  FUSM builds no new nuclear  
+PASS  FUSM uses no gas pyrolysis  
+PASS  FUSM agrifood allocation equals heat sold  0.000 TWh
+PASS  FUSM heat sold <= hub reject heat and <= market  
+PASS  FUSM nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  CPCSP cost reproduces stored value  33.6699
+PASS  CPCSP liquids >= demand  
+PASS  CPCSP jet share met  
+PASS  CPCSP biomass tiers within caps  
+PASS  CPCSP hemp within 0.6 Mha  
+PASS  CPCSP builds no new nuclear  
+PASS  CPCSP uses no gas pyrolysis  
+PASS  CPCSP agrifood allocation equals heat sold  0.000 TWh
+PASS  CPCSP heat sold <= hub reject heat and <= market  
+PASS  CPCSP nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  HTG cost reproduces stored value  30.2340
+PASS  HTG liquids >= demand  
+PASS  HTG jet share met  
+PASS  HTG biomass tiers within caps  
+PASS  HTG hemp within 0.6 Mha  
+PASS  HTG agrifood allocation equals heat sold  1.104 TWh
+PASS  HTG heat sold <= hub reject heat and <= market  
+PASS  HTG nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  HTGE cost reproduces stored value  33.8331
+PASS  HTGE liquids >= demand  
+PASS  HTGE jet share met  
+PASS  HTGE biomass tiers within caps  
+PASS  HTGE hemp within 0.6 Mha  
+PASS  HTGE uses no gas pyrolysis  
+PASS  HTGE agrifood allocation equals heat sold  1.104 TWh
+PASS  HTGE heat sold <= hub reject heat and <= market  
+PASS  HTGE nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  HTGI cost reproduces stored value  30.2990
+PASS  HTGI liquids >= demand  
+PASS  HTGI jet share met  
+PASS  HTGI biomass tiers within caps  
+PASS  HTGI hemp within 0.6 Mha  
+PASS  HTGI agrifood allocation equals heat sold  1.104 TWh
+PASS  HTGI heat sold <= hub reject heat and <= market  
+PASS  HTGI nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  REN cost reproduces stored value  33.9910
+PASS  REN liquids >= demand  
+PASS  REN jet share met  
+PASS  REN biomass tiers within caps  
+PASS  REN hemp within 0.6 Mha  
+PASS  REN builds no new nuclear  
+PASS  REN retires Laguna Verde  
+PASS  REN uses no gas pyrolysis  
+PASS  REN agrifood allocation equals heat sold  0.000 TWh
+PASS  REN heat sold <= hub reject heat and <= market  
+PASS  REN nutrient balance closes (removed = returned + marine + purchased, or surplus)  
+PASS  V1.2 baseline: road, aviation and residual equal BNE 2023 Table 3.17  road 2313.91 PJ, air 198.40 PJ
+PASS  V1.2 baseline: transport modes plus electric transport sum to 2,567.72 PJ  
+PASS  V1.2 aviation share is 7.73% of transport  7.73%
+PASS  V1.2 diesel IEPS cuota 0.7981 MXN/L subtracted (Acuerdo 173/2026)  1.1270 USD/L
+PASS  V1.2 FUS45 fusion <= 15% of total generation  15.00%
+PASS  V1.2 FUS80 fusion <= 15% of total generation  0.00%
+PASS  V1.2 FUS100 fusion <= 15% of total generation  0.00%
+PASS  V1.2 FUS150 fusion <= 15% of total generation  0.00%
+PASS  V2.4 LC Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 LC heat sold <= market of built sites  
+PASS  V1.2 LC built sites = ceil(hubs)  
+PASS  V1.2 LC net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 LC jet upgraded >= jet demand  
+PASS  V1.2 LC fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 LC generation covers end use plus heat-pump loads  
+PASS  V2.4 NNN Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 NNN heat sold <= market of built sites  
+PASS  V1.2 NNN built sites = ceil(hubs)  
+PASS  V1.2 NNN net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 NNN jet upgraded >= jet demand  
+PASS  V1.2 NNN fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 NNN generation covers end use plus heat-pump loads  
+PASS  V2.4 RE100 Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 RE100 heat sold <= market of built sites  
+PASS  V1.2 RE100 built sites = ceil(hubs)  
+PASS  V1.2 RE100 net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 RE100 jet upgraded >= jet demand  
+PASS  V1.2 RE100 fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 RE100 generation covers end use plus heat-pump loads  
+PASS  V2.4 NEWGEN Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 NEWGEN heat sold <= market of built sites  
+PASS  V1.2 NEWGEN built sites = ceil(hubs)  
+PASS  V1.2 NEWGEN net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 NEWGEN jet upgraded >= jet demand  
+PASS  V1.2 NEWGEN fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 NEWGEN generation covers end use plus heat-pump loads  
+PASS  V2.4 MODAL Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 MODAL heat sold <= market of built sites  
+PASS  V1.2 MODAL built sites = ceil(hubs)  
+PASS  V1.2 MODAL net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 MODAL jet upgraded >= jet demand  
+PASS  V1.2 MODAL fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 MODAL generation covers end use plus heat-pump loads  
+PASS  V2.4 JETQ Asparagopsis tank heat fully supplied (cascade + heat pumps)  0.305 TWh
+PASS  V1.2 JETQ heat sold <= market of built sites  
+PASS  V1.2 JETQ built sites = ceil(hubs)  
+PASS  V1.2 JETQ net CO2 avoided = gross - heat-pump electricity x system intensity  
+PASS  V1.2 JETQ jet upgraded >= jet demand  
+PASS  V1.2 JETQ fossil gas = pipeline + pyrolysis feed  
+PASS  V1.2 JETQ generation covers end use plus heat-pump loads  
+PASS  V1.2 JETQ co-processing <= 5% of jet  
+PASS  V1.2 NEWGEN uses no existing hydro, geothermal or Laguna Verde  
+PASS  V1.2 MODAL costs transit and freight rail  
+PASS  V1.2 dedicated-crop fertilizer is in the LP objective  
+PASS  V1.2 joint draws: BEV range reaches adverse costs  max 567
+PASS  V1.2 joint draws: solid-carbon value multiplier within 0-1  
+PASS  V2.0 NDC screen CP: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen CP: adoption needed within 0-1  
+PASS  V2.0 NDC screen REN: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen REN: adoption needed within 0-1  
+PASS  V2.0 NDC screen SDG: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen SDG: adoption needed within 0-1  
+PASS  V2.0 NDC screen HTG: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen HTG: adoption needed within 0-1  
+PASS  V2.0 NDC screen FUSE: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen FUSE: adoption needed within 0-1  
+PASS  V2.0 NDC screen FUSM: linear 2035 between model-only and no-change emissions  
+PASS  V2.0 NDC screen FUSM: adoption needed within 0-1  
+PASS  V2.0 hourly screen covers every model  
+PASS  V2.0 zero solid-carbon value raises SDG cost  
+PASS  V2.0 CP builds no new fission (no HTGR hubs, no new LWR)  
+PASS  V2.0 CP keeps Laguna Verde at its licensed output  
+PASS  V2.0 CP beach Sargassum within its cap  
+PASS  V2.0 SDG builds no new fission (no HTGR hubs, no new LWR)  
+PASS  V2.0 SDG keeps Laguna Verde at its licensed output  
+PASS  V2.0 SDG beach Sargassum within its cap  
+PASS  V2.0 FUSE builds no new fission (no HTGR hubs, no new LWR)  
+PASS  V2.0 FUSE keeps Laguna Verde at its licensed output  
+PASS  V2.0 FUSE beach Sargassum within its cap  
+PASS  V2.0 FUSM builds no new fission (no HTGR hubs, no new LWR)  
+PASS  V2.0 FUSM keeps Laguna Verde at its licensed output  
+PASS  V2.0 FUSM beach Sargassum within its cap  
+PASS  V2.0 CP uses no pyrolysis gas  
+PASS  V2.0 CP uses no solar heat  
+PASS  V2.0 FUSE uses no pyrolysis gas  
+PASS  V2.0 FUSE uses no solar heat  
+PASS  V2.0 FUSM uses no pyrolysis gas  
+PASS  V2.0 FUSM uses no solar heat  
+PASS  V2.0 SDG pyrolysis gas is domestic shale  
+PASS  V2.0 SDG high-temperature heat balance closes (solar + electric = pyrolysis heat)  8.80 + 3.77 vs 12.58 TWh
+PASS  V2.0 SDG solar share of pyrolysis heat <= 70%  
+PASS  V2.0 SDG shale use is small against studied basins  0.320 Tcf/yr
+PASS  V2.0 SDG pyrolysis uses shale leakage  
+PASS  V2.0 FUSE fusion supplies exactly 10% of generation  0.1000
+PASS  V2.0 FUSE fusion heat <= half of fusion electricity  
+PASS  V2.0 FUSM fusion supplies exactly 30% of generation  0.3000
+PASS  V2.0 FUSM fusion heat <= half of fusion electricity  
+PASS  V2.0 fusion sweep break-even reported for CP and SDG  
+PASS  V2.0 joint draws: early fusion within 100-145  
+PASS  V2.0 joint draws: mature fusion within 45-80  
+PASS  V2.0 joint draws: shale leakage within 1-4%  
+PASS  hemp regions sum to the hemp area cap  
+PASS  corridor length matches highway routing: CDMX-Nuevo Laredo  1150 km vs 1150
+PASS  corridor length matches highway routing: CDMX-Manzanillo  874 km vs 874
+PASS  corridor length matches highway routing: CDMX-Veracruz  385 km vs 385
+PASS  corridor length matches highway routing: Monterrey-Ciudad Juarez  1266 km vs 1266
+PASS  corridor length matches highway routing: Guadalajara-Nogales  1673 km vs 1673
+PASS  corridor length matches highway routing: Queretaro-Lazaro Cardenas  512 km vs 512
+PASS  costed electric-highway length equals corridor total  
+PASS  512 joint draws  
+PASS  V2.0 CP unit fuel costs positive  
+PASS  V2.0 CP jet costs at least the diesel substitute  
+PASS  V2.0 CP delivered electricity >= supply cost  
+PASS  V2.0 REN unit fuel costs positive  
+PASS  V2.0 REN jet costs at least the diesel substitute  
+PASS  V2.0 REN delivered electricity >= supply cost  
+PASS  V2.0 SDG unit fuel costs positive  
+PASS  V2.0 SDG jet costs at least the diesel substitute  
+PASS  V2.0 SDG delivered electricity >= supply cost  
+PASS  V2.0 HTG unit fuel costs positive  
+PASS  V2.0 HTG jet costs at least the diesel substitute  
+PASS  V2.0 HTG delivered electricity >= supply cost  
+PASS  V2.0 FUSE unit fuel costs positive  
+PASS  V2.0 FUSE jet costs at least the diesel substitute  
+PASS  V2.0 FUSE delivered electricity >= supply cost  
+PASS  V2.0 FUSM unit fuel costs positive  
+PASS  V2.0 FUSM jet costs at least the diesel substitute  
+PASS  V2.0 FUSM delivered electricity >= supply cost  
+PASS  V2.0 shadow prices stored for every model  
+PASS  V2.0 SDG hydrogen cheaper than CP hydrogen  
+PASS  V2.0 pyrolysis frontier ends at the least-cost SDG  
+PASS  V2.0 pyrolysis frontier starts at CP with solar heat  
+PASS  V2.0 pyrolysis frontier cost never rises with more pyrolysis  
+PASS  V2.0 pyrolysis frontier emissions rise with gas use  
+PASS  V2.0 leakage break-even carbon price falls as leakage rises  
+PASS  V2.0 Sargassum break-even found for every model and supply  
+PASS  V2.0 fusion at USD 145/MWh never pays  
+PASS  V2.1 CP emissions fall from present to partial to deep supply chains  
+PASS  V2.1 CP present-case emissions equal the reported total  
+PASS  V2.1 CP carbon bookkeeping ordered (stored <= end-of-life <= all oxidized)  
+PASS  V2.1 SDG emissions fall from present to partial to deep supply chains  
+PASS  V2.1 SDG present-case emissions equal the reported total  
+PASS  V2.1 SDG carbon bookkeeping ordered (stored <= end-of-life <= all oxidized)  
+PASS  V2.1 HTG emissions fall from present to partial to deep supply chains  
+PASS  V2.1 HTG present-case emissions equal the reported total  
+PASS  V2.1 HTG carbon bookkeeping ordered (stored <= end-of-life <= all oxidized)  
+PASS  V2.1 FUSE emissions fall from present to partial to deep supply chains  
+PASS  V2.1 FUSE present-case emissions equal the reported total  
+PASS  V2.1 FUSE carbon bookkeeping ordered (stored <= end-of-life <= all oxidized)  
+PASS  V2.1 FUSM emissions fall from present to partial to deep supply chains  
+PASS  V2.1 FUSM present-case emissions equal the reported total  
+PASS  V2.1 FUSM carbon bookkeeping ordered (stored <= end-of-life <= all oxidized)  
+PASS  V2.1 HTG uses HTGR hubs and no new LWR  
+PASS  V2.1 HTG and SDG use the same domestic shale gas price  
+PASS  V2.1 HTGR heat now carries life-cycle emissions  
+PASS  V2.1 solar heat now carries life-cycle emissions  
+PASS  V2.1 no hubs and no solar heat outside their models  
+PASS  V2.1 SDG and HTG within 1% of each other at central costs  
+PASS  V2.1 diesel pre-tax below retail and above the substitute  
+PASS  V2.1 diesel spending share between 0 and 1  
+PASS  V2.1 reverse osmosis cheaper than every MED option  
+PASS  V2.1 staple and energy crops cannot pay for desalinated water  
+PASS  V2.1 joint draws include HTG  
+PASS  V2.2 rail and maritime from BNE 2023 Table 3.18  
+PASS  V2.2 Table 3.18 components sum to the Table 3.17 residual (55.41 PJ)  
+PASS  V2.2 maritime fuel-oil share 16.7%  
+PASS  V2.2 REN uses no fossil gas  0 TWh
+PASS  V2.2 REN uses no fission (no hubs, no LWR, no Laguna Verde)  
+PASS  V2.2 REN has the lowest deep-case emissions of the gas-free models without fusion  
+PASS  V2.2 REN in the model list and joint draws  
+PASS  V2.2 liquids component shares sum to 1  
+PASS  V2.2 liquids multiplier built from components, field N2O and land-use change unchanged  {'present': 1.0, 'partial': 0.805, 'deep': 0.61}
+PASS  V2.2 CP emissions fall from present to partial to deep  
+PASS  V2.2 REN emissions fall from present to partial to deep  
+PASS  V2.2 SDG emissions fall from present to partial to deep  
+PASS  V2.2 HTG emissions fall from present to partial to deep  
+PASS  V2.2 FUSE emissions fall from present to partial to deep  
+PASS  V2.2 FUSM emissions fall from present to partial to deep  
+PASS  V2.2 beach Sargassum is excluded from every jet route  30 scenarios checked
+PASS  V2.2 delivered diesel ordered low < central < high, above marginal cost  
+PASS  V2.2 diesel headroom equals pre-tax minus marginal cost  
+PASS  V2.2 Caribbean break-even gate fee includes shipping  
+PASS  V2.2 storage-adjusted cost = central + adder for every model  
+PASS  V2.3 16 weather years, 140,256 hours, no gaps  
+PASS  V2.3 hourly capacity factors within 0-1  
+PASS  V2.3 LP capacity factors equal the 16-year profile means  {'cf_pv': 0.332, 'cf_onw': 0.367, 'cf_fixed': 0.396, 'cf_float': 0.389}
+PASS  V2.3 capacity factors plausible (solar 0.25-0.40, wind 0.25-0.50)  
+PASS  V2.3 wind calibration reproduces the 2023-24 fleet capacity factor  
+PASS  V2.3 calibration holds out of sample (2018-19, 2021-22 within 0.02)  
+PASS  V2.3 Isthmus station confirms reanalysis underestimates wind there  1.35
+PASS  V2.3 solar resource agrees with NASA POWER within 10%  1.020
+PASS  V2.3 CP dispatch design is the least-cost grid point  
+PASS  V2.3 CP dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 CP backup sized on the worst of 16 years  
+PASS  V2.3 REN dispatch design is the least-cost grid point  
+PASS  V2.3 REN dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 REN backup sized on the worst of 16 years  
+PASS  V2.3 SDG dispatch design is the least-cost grid point  
+PASS  V2.3 SDG dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 SDG backup sized on the worst of 16 years  
+PASS  V2.3 HTG dispatch design is the least-cost grid point  
+PASS  V2.3 HTG dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 HTG backup sized on the worst of 16 years  
+PASS  V2.3 FUSE dispatch design is the least-cost grid point  
+PASS  V2.3 FUSE dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 FUSE backup sized on the worst of 16 years  
+PASS  V2.3 FUSM dispatch design is the least-cost grid point  
+PASS  V2.3 FUSM dispatch-adjusted cost = LP cost - allowance + firming  
+PASS  V2.3 FUSM backup sized on the worst of 16 years  
+PASS  V2.3 flexible demand meets its weekly energy  
+PASS  V2.3 hydro uses no more water than its 16-year budget  
+PASS  V2.3 battery returns no more than 88% of what it stores  
+PASS  V2.4 site heating covers 16 full years at eight sites  
+PASS  V2.4 tank heat with sun never exceeds tank heat without sun  
+PASS  V2.4 Asparagopsis tank heat (MWh/t) is the coastal mean over productivity  
+PASS  V2.4 CP cascade uses no more heat than the sources give  
+PASS  V2.4 CP cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 CP no use gets more heat than it needs  
+PASS  V2.4 CP dryers use only heat above 45 C  
+PASS  V2.4 CP band supplies add up to total supply  
+PASS  V2.4 CP hydrogen closure converged  
+PASS  V2.4 CP LP makes the turbines' steady hydrogen  
+PASS  V2.4 CP closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 CP closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 REN cascade uses no more heat than the sources give  
+PASS  V2.4 REN cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 REN no use gets more heat than it needs  
+PASS  V2.4 REN dryers use only heat above 45 C  
+PASS  V2.4 REN band supplies add up to total supply  
+PASS  V2.4 REN hydrogen closure converged  
+PASS  V2.4 REN LP makes the turbines' steady hydrogen  
+PASS  V2.4 REN closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 REN closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 SDG cascade uses no more heat than the sources give  
+PASS  V2.4 SDG cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 SDG no use gets more heat than it needs  
+PASS  V2.4 SDG dryers use only heat above 45 C  
+PASS  V2.4 SDG band supplies add up to total supply  
+PASS  V2.4 SDG hydrogen closure converged  
+PASS  V2.4 SDG LP makes the turbines' steady hydrogen  
+PASS  V2.4 SDG closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 SDG closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 HTG cascade uses no more heat than the sources give  
+PASS  V2.4 HTG cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 HTG no use gets more heat than it needs  
+PASS  V2.4 HTG dryers use only heat above 45 C  
+PASS  V2.4 HTG band supplies add up to total supply  
+PASS  V2.4 HTG hydrogen closure converged  
+PASS  V2.4 HTG LP makes the turbines' steady hydrogen  
+PASS  V2.4 HTG closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 HTG closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 FUSE cascade uses no more heat than the sources give  
+PASS  V2.4 FUSE cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 FUSE no use gets more heat than it needs  
+PASS  V2.4 FUSE dryers use only heat above 45 C  
+PASS  V2.4 FUSE band supplies add up to total supply  
+PASS  V2.4 FUSE hydrogen closure converged  
+PASS  V2.4 FUSE LP makes the turbines' steady hydrogen  
+PASS  V2.4 FUSE closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 FUSE closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 FUSM cascade uses no more heat than the sources give  
+PASS  V2.4 FUSM cascade heat is conserved (used + unused = supply)  
+PASS  V2.4 FUSM no use gets more heat than it needs  
+PASS  V2.4 FUSM dryers use only heat above 45 C  
+PASS  V2.4 FUSM band supplies add up to total supply  
+PASS  V2.4 FUSM hydrogen closure converged  
+PASS  V2.4 FUSM LP makes the turbines' steady hydrogen  
+PASS  V2.4 FUSM closed cost = LP cost - allowance + firming without fuel + hydrogen plants and caverns  
+PASS  V2.4 FUSM closed LP still meets its own demand at higher cost than V2.4 unclosed  
+PASS  V2.4 cattle abatement: low case below central, both below total enteric methane  
+PASS  V2.4 warm-air drying needs more seaweed than freeze drying (bromoform loss)  
+PASS  V2.4 cattle abatement is not in transport emissions  
+PASS  V2.4 cavern inventory never negative and peaks near the sized capacity  
+458/458 checks passed

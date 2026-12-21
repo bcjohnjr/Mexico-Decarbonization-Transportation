@@ -1,0 +1,17 @@
+{
+ "factor": {
+  "_onshore": 1.1783,
+  "_offshore": 1.0
+ },
+ "observed_fleet_cf": 0.3028919330289193,
+ "fleet_cf_by_period": {
+  "2018-2019": 0.3108521330781181,
+  "2021-2022": 0.3071972978757182,
+  "2023-2024": 0.30289193302894585
+ },
+ "solar_era5_to_nasa_median": 1.0196158993049624,
+ "solar_hourly_corr_median": 0.9362666585612498,
+ "station_median_ratio": 0.8810071166565683,
+ "isthmus_station_ratio": 1.3513967125534831,
+ "note": "onshore reanalysis wind x factor; offshore uncorrected"
+}
