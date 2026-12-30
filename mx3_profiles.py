@@ -2,8 +2,8 @@
 
 National portfolios are fixed capacity weights over the reanalysis sites [A], favouring the best resource zones that a planner
 would develop first (Tehuantepec, Tamaulipas, Sonora, Baja California for wind; Sonora, Chihuahua, Baja California, the
-Comarca Lagunera, Durango and the Bajio for solar). Writes mx24_national_profiles.csv.gz (hourly capacity factors, UTC) and
-mx24_renewables.json (annual means by weather year, 16-year means, worst and best years, monthly means, solar-heat DNI).
+Comarca Lagunera, Durango and the Bajio for solar). Writes mx31_national_profiles.csv.gz (hourly capacity factors, UTC) and
+mx31_renewables.json (annual means by weather year, 16-year means, worst and best years, monthly means, solar-heat DNI).
 """
 import json
 from pathlib import Path
@@ -21,7 +21,7 @@ CSP = ["son_hermosillo", "chh_chihuahua", "chh_juarez", "coa_torreon", "dur_dura
 
 
 def main():
-    s = pd.read_csv(HERE / "mx24_site_cf.csv.gz"); t = pd.to_datetime(s.timestamp_utc, utc=True)
+    s = pd.read_csv(HERE / "mx31_site_cf.csv.gz"); t = pd.to_datetime(s.timestamp_utc, utc=True)
     for w in (W_PV, W_ONW, W_FIX, W_FLT): assert abs(sum(w.values()) - 1) < 1e-9
     nat = pd.DataFrame({"timestamp_utc": s.timestamp_utc,
                         "pv": sum(w * s[f"pv|{k}"] for k, w in W_PV.items()),
@@ -29,10 +29,10 @@ def main():
                         "osw_fixed": sum(w * s[f"fixed|{k}"] for k, w in W_FIX.items()),
                         "osw_float": sum(w * s[f"floating|{k}"] for k, w in W_FLT.items()),
                         "dni_kw_m2": sum(s[f"dni|{k}"] for k in CSP) / len(CSP)})
-    nat.round(5).to_csv(HERE / "mx24_national_profiles.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    nat.round(5).to_csv(HERE / "mx31_national_profiles.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     yr = nat.drop(columns="timestamp_utc").groupby(t.dt.year).mean()
     mo = nat.drop(columns="timestamp_utc").groupby(t.dt.month).mean()
-    sm = pd.read_csv(HERE / "mx24_site_summary.csv").set_index("site")
+    sm = pd.read_csv(HERE / "mx31_site_summary.csv").set_index("site")
     out = dict(years=[int(y) for y in yr.index], hours=len(nat),
                cf_mean={c: float(nat[c].mean()) for c in ("pv", "onw", "osw_fixed", "osw_float")},
                cf_by_year={c: {int(y): float(v) for y, v in yr[c].items()} for c in ("pv", "onw", "osw_fixed", "osw_float")},
@@ -42,7 +42,7 @@ def main():
                onw_uncalibrated=float(sum(w * sm.loc[k, "cf_onw_uncal"] for k, w in W_ONW.items())),
                csp_dni_kwh_m2_yr=float(nat.dni_kw_m2.mean() * 8766), wind_solar_hourly_corr=float(nat.pv.corr(nat.onw)),
                weights=dict(pv=W_PV, onw=W_ONW, osw_fixed=W_FIX, osw_float=W_FLT, csp=CSP))
-    (HERE / "mx24_renewables.json").write_text(json.dumps(out, indent=1))
+    (HERE / "mx31_renewables.json").write_text(json.dumps(out, indent=1))
     return nat, out
 
 

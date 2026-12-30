@@ -1,8 +1,8 @@
 """MX V2.2 analyses built on mx1_model: fusion break-even sweep, domestic uranium/thorium sufficiency, 512 paired joint
 draws, BEV break-even, sensitivities and the fixed-service transition screen.
 
-    python mx1_analysis.py     -> MX24_Analysis.json, mx24_fusion_sweep.csv, mx24_joint_draws.csv,
-                                  mx24_nuclear_fuel.csv, mx24_transition.csv, mx24_sensitivity.csv
+    python mx1_analysis.py     -> MX31_Analysis.json, mx31_fusion_sweep.csv, mx31_joint_draws.csv,
+                                  mx31_nuclear_fuel.csv, mx31_transition.csv, mx31_sensitivity.csv
 """
 from __future__ import annotations
 import copy, csv, json
@@ -315,53 +315,99 @@ def ndc_2035(base, res, alt_path, petro_cost, r=0.07):
                                 discounted_saving_linear_bn=disc(x_lin), discounted_saving_ndc_bn=disc(max(need)))
     return out
 
+
+def nutrient_policies(base, res):
+    """MX V2.5: annual model re-solved four ways for each of the six models: V2.4 nutrient adder (loop off), V2.5 least cost,
+    a mandate to concentrate and return the aqueous phase and char everywhere, and phosphate/potash prices x3/x2."""
+    import mx5_nutrients as N5
+    rows = []
+    cases = [("v24_adder", dict(nutrient_loop=False)), ("least_cost", {}), ("return_mandate", dict(nutrient_policy="return")),
+             ("pk_price_shock", dict(nutrient_scarcity=True)), ("shock_and_mandate", dict(nutrient_scarcity=True, nutrient_policy="return"))]
+    for k in M.MODELS:
+        sc = next(s for s in M.SCENARIOS if s["name"] == k)
+        for case, flags in cases:
+            b = copy.deepcopy(base); b.update(flags)
+            r = res[k] if case == "least_cost" else M.run_scenario(b, sc)
+            nb = N5.run_one(b, r) if b.get("nutrient_loop", True) else None
+            rows.append(dict(scenario=k, case=case, integrated_cost_bn=r["integrated_cost_bn"],
+                             transport_emissions_mt=r["transport_emissions_mt"], seaweed_mt=sum(r["seaweed_mt_dry"].values()),
+                             sargassum_mt=r["sargassum_mt_dry"], htl_mt=r["x"]["htl"],
+                             loop_cost_bn=nb["total"]["loop_cost_bn"] if nb else None, fert_bn=nb["total"]["fert_bn"] if nb else None,
+                             p_returned_share=nb["total"]["p_returned_share"] if nb else None,
+                             k_returned_share=nb["total"]["k_returned_share"] if nb else None,
+                             n_returned_share=nb["total"]["n_returned_share"] if nb else None,
+                             evap_el_twh=nb["total"]["el_twh"] if nb else None, water_mt=nb["total"]["water_mt"] if nb else None))
+    return rows
+
 def main():
     base = M.apply_progress(M.default_params(), I.PROGRESS["target"])
     petro = {c: M.petroleum_counterfactual(base, c) for c in ("nov2026", "nov2026_midyear_fx", "0.7x", "1.3x")}
     low = min(v["cost_bn"] for v in petro.values())
     res = {sc["name"]: M.run_scenario(base, sc) for sc in M.SCENARIOS}
-    fus, be = fusion_sweep(base, low); write_csv("mx24_fusion_sweep.csv", fus)
-    nf, nf_meta = nuclear_fuel(res); write_csv("mx24_nuclear_fuel.csv", nf)
-    draws = joint_draws(); write_csv("mx24_joint_draws.csv", draws)
-    sens = sensitivities(base); write_csv("mx24_sensitivity.csv", sens)
+    fus, be = fusion_sweep(base, low); write_csv("mx31_fusion_sweep.csv", fus)
+    nf, nf_meta = nuclear_fuel(res); write_csv("mx31_nuclear_fuel.csv", nf)
+    draws = joint_draws(); write_csv("mx31_joint_draws.csv", draws)
+    sens = sensitivities(base); write_csv("mx31_sensitivity.csv", sens)
     tr_rows, tr_sum, alt_path = transition({k: v["cost_bn"] for k, v in petro.items()})
-    write_csv("mx24_transition.csv", tr_rows); write_csv("mx24_transition_summary.csv", tr_sum)
-    hourly = hourly_adequacy(base, res); write_csv("mx24_hourly_screen.csv", [dict(h, storage_need_by_season=";".join(map(str, h["storage_need_by_season"]))) for h in hourly])
+    write_csv("mx31_transition.csv", tr_rows); write_csv("mx31_transition_summary.csv", tr_sum)
+    hourly = hourly_adequacy(base, res); write_csv("mx31_hourly_screen.csv", [dict(h, storage_need_by_season=";".join(map(str, h["storage_need_by_season"]))) for h in hourly])
     # MX V2.3: 16-year hourly dispatch on 2010-2025 weather (replaces the representative-day screen for storage-adjusted costs)
     import mx3_dispatch as D3
     disp, dgrid = D3.run_all(res, base, M.MODELS, I.SEASON_HOURLY)
-    dgrid.round(6).to_csv(OUT / "mx24_dispatch_grid.csv", index=False)
-    write_csv("mx24_dispatch16.csv", [dict(scenario=k, **{a: b for a, b in v.items() if not isinstance(b, dict)}) for k, v in disp.items()])
-    dsens = D3.sensitivity(res, base, M.MODELS, I.SEASON_HOURLY); dsens.round(6).to_csv(OUT / "mx24_dispatch_sensitivity.csv", index=False)
+    dgrid.round(6).to_csv(OUT / "mx31_dispatch_grid.csv", index=False)
+    write_csv("mx31_dispatch16.csv", [dict(scenario=k, **{a: b for a, b in v.items() if not isinstance(b, dict)}) for k, v in disp.items()])
+    dsens = D3.sensitivity(res, base, M.MODELS, I.SEASON_HOURLY); dsens.round(6).to_csv(OUT / "mx31_dispatch_sensitivity.csv", index=False)
     # MX V2.4: hydrogen balance of the backup turbines closed (LP + dispatch iterated, caverns sized hour by hour)
     import mx4_h2close as H4, mx4_cascade as X4
     res_c, h2c = H4.run(base, M.MODELS, I.SEASON_HOURLY)
-    write_csv("mx24_h2_closure.csv", [dict(scenario=k, **{a: b for a, b in v.items() if not isinstance(b, (dict, list))},
+    write_csv("mx31_h2_closure.csv", [dict(scenario=k, **{a: b for a, b in v.items() if not isinstance(b, (dict, list))},
                                            **{f"em_{a}": b for a, b in v["emissions_by_lca_mt"].items()}) for k, v in h2c.items()])
-    write_csv("mx24_h2_storage_options.csv", [dict(scenario=k, **o) for k, v in h2c.items() for o in v["options"]])
+    write_csv("mx31_h2_storage_options.csv", [dict(scenario=k, **o) for k, v in h2c.items() for o in v["options"]])
     import pandas as _pd
-    _pd.DataFrame({k: v["inventory_daily_t"] for k, v in h2c.items()}).round(3).to_csv(OUT / "mx24_h2_inventory_daily.csv", index_label="day")
+    _pd.DataFrame({k: v["inventory_daily_t"] for k, v in h2c.items()}).round(3).to_csv(OUT / "mx31_h2_inventory_daily.csv", index_label="day")
     for v in h2c.values(): v.pop("options"); v.pop("inventory_daily_t")
     # MX V2.4: waste-heat cascade (dryers -> shrimp and fish -> Asparagopsis) and cattle methane, on the closed models
+    import mx5_nutrients as N5   # MX V2.5: evaporators for the nutrient loop take cascade heat first
+    for rr in list(res_c.values()) + list(res.values()): rr["nutrient_evap"] = N5.evaporation_demand(base, rr)
     casc = X4.run(base, res_c, M.MODELS)
     casc_other = {k: v["total"] for k, v in X4.run(base, res, [k for k in res if k not in M.MODELS]).items()}   # tank heat everywhere
-    write_csv("mx24_cascade.csv", [dict(scenario=k, **{a: b for a, b in v["total"].items() if not isinstance(b, dict)},
+    for k in M.MODELS: res_c[k]["cascade"] = casc[k]
+    nut = N5.run(base, res_c, M.MODELS)
+    import mx7_lca as L7   # MX V2.7: emissions of the overbuild, batteries, turbines, caverns, fertilizer and haulage
+    L7.add(res_c, h2c, nut)
+    write_csv("mx31_h2_closure.csv", [dict(scenario=k, **{a: b for a, b in v.items() if not isinstance(b, (dict, list))},
+                                           **{f"em_{a}": b for a, b in v["emissions_by_lca_mt"].items()}) for k, v in h2c.items()])
+    write_csv("mx31_firming_emissions.csv", [dict(scenario=k, supply_chain=c, lp_mt=v["emissions_lp_by_lca_mt"][c], **p,
+                                                  final_mt=v["emissions_by_lca_mt"][c])
+                                             for k, v in h2c.items() for c, p in v["emissions_added_mt"].items()])
+    write_csv("mx31_nutrients_regions.csv", [dict(scenario=k, region=g["region"], states=g["states"], hub=g["hub"], rail_km=g["rail_km"],
+               share=g["share"], **{f"{a}_{e}_kt": g[a + "_kt"][e] for a in ("removed", "slurry", "char", "other_routes", "bought")
+                                   for e in "npk"}, loop_cost_bn=g["loop_cost_bn"], fert_bn=g["fert_bn"], el_twh=g["el_twh"],
+               heat_twh=g["heat_twh"], water_mt=g["water_mt"], haul_mtkm=g["haul_mtkm"],
+               choice_crop_residue=g["choice"].get("b1", ""), choice_bamboo=g["choice"].get("bamboo", ""))
+               for k, v in nut.items() for g in v["regions"]])
+    write_csv("mx31_nutrient_options.csv", N5.per_t_options(base))
+    npol = nutrient_policies(base, res)
+    write_csv("mx31_nutrient_policy.csv", npol)
+    write_csv("mx31_cascade.csv", [dict(scenario=k, **{a: b for a, b in v["total"].items() if not isinstance(b, dict)},
                                         **{f"supply_{a}_twh": b for a, b in v["total"]["supply_by_source_twh"].items()},
                                         **{f"band_{a}_twh": b for a, b in v["total"]["supply_by_band_twh"].items()},
                                         **{f"demand_{a}_twh": b for a, b in v["total"]["demand_twh"].items()},
                                         **v["products"]) for k, v in casc.items()])
-    write_csv("mx24_cascade_uses.csv", [dict(scenario=k, **u) for k, v in casc.items() for u in v["uses"]])
-    write_csv("mx24_dryers_vs_gas.csv", X4.dryers_vs_gas(base))
-    write_csv("mx24_cattle.csv", [dict(case=c, herd=h, abatement_mt=m, asparagopsis_t_dry=casc["CP"]["cattle"][c]["asparagopsis_t_dry"])
+    write_csv("mx31_cascade_uses.csv", [dict(scenario=k, **u) for k, v in casc.items() for u in v["uses"]])
+    write_csv("mx31_dryers_vs_gas.csv", X4.dryers_vs_gas(base))
+    write_csv("mx31_cattle.csv", [dict(case=c, herd=h, abatement_mt=m, asparagopsis_t_dry=casc["CP"]["cattle"][c]["asparagopsis_t_dry"])
                                   for c in ("central", "low") for h, m in casc["CP"]["cattle"][c]["by_herd_mt"].items()])
     ndc = ndc_2035(base, res, alt_path, petro["nov2026"]["cost_bn"])
-    js = dict(version="MX V2.4", seed=SEED, n_draws=N_DRAWS, lowest_petroleum_bn=low, fusion_breakeven_lcoe=be,
+    js = dict(version="MX V3.1", seed=SEED, n_draws=N_DRAWS, lowest_petroleum_bn=low, fusion_breakeven_lcoe=be,
               nuclear_fuel=dict(meta=nf_meta, rows=nf), joint=summarise_draws(draws), bev=bev_breakeven(base, low),
               transition_summary=tr_sum, transition_alt_path=alt_path, hourly_screen=hourly, ndc_2035=ndc,
               dispatch16=disp, dispatch_params={k: v for k, v in D3.D.items()}, dispatch_sensitivity=dsens.to_dict("records"),
               sensitivity=sens, h2_closure=h2c, cascade=casc, cascade_other=casc_other, site_heating=list(I.SITE_HEAT.values()),
-              asp_tank_mwh_t=M.asp_tank_heat_mwh_t(), dryers_vs_gas=X4.dryers_vs_gas(base))
-    (OUT / "MX24_Analysis.json").write_text(json.dumps(js, indent=1, default=float))
+              asp_tank_mwh_t=M.asp_tank_heat_mwh_t(), dryers_vs_gas=X4.dryers_vs_gas(base),
+              nutrients={k: dict(v, regions=[{a: b for a, b in g.items() if a != "choice"} for g in v["regions"]]) for k, v in nut.items()},
+              nutrient_policy=npol, nutrient_lp_terms=N5.lp_terms(base))
+    (OUT / "MX31_Analysis.json").write_text(json.dumps(js, indent=1, default=float))
     return js
 
 

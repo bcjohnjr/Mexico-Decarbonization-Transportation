@@ -1,6 +1,6 @@
 """MX V2.2 validation: re-solves the central scenarios and checks balances, bounds and reported values.
 
-    python mx1_validate.py   -> MX24_VALIDATION.txt (exit code 1 on any failure)
+    python mx1_validate.py   -> MX31_VALIDATION.txt (exit code 1 on any failure)
 """
 import json, sys
 import mx1_inputs as I
@@ -10,7 +10,7 @@ checks = []
 def ok(name, cond, detail=""): checks.append((name, bool(cond), detail))
 
 base = M.apply_progress(M.default_params(), I.PROGRESS["target"])
-S = json.loads((M.OUT / "MX24_Scenarios.json").read_text()); A = json.loads((M.OUT / "MX24_Analysis.json").read_text())
+S = json.loads((M.OUT / "MX31_Scenarios.json").read_text()); A = json.loads((M.OUT / "MX31_Analysis.json").read_text())
 eu = M.enduse_2050(base)
 ok("2023 demand reproduces SENER BNE 2023 transport total within 0.1%",
    abs(sum(eu["base"].values()) - eu["base"]["farm"] - eu["base"]["construction"] - eu["base"]["industrial"] - eu["base"]["pipeline"] + I.BASE["electric_transport_pj"] / 3.6 - I.BASE["transport_pj_2023"] / 3.6) / (I.BASE["transport_pj_2023"] / 3.6) < 0.001,
@@ -77,7 +77,7 @@ ok("V1.2 MODAL costs transit and freight rail", r["cost_bn"]["modal_shift"] > 0 
 pz = M.solve(base, dict(M.SCENARIOS[0], _heat_site_share=1.0))
 ok("V1.2 dedicated-crop fertilizer is in the LP objective", M.bamboo_cost_t(base)[0] < 1e9 and
    abs(pz["cost_bn"]["supply_lp"] - S["scenarios"]["LC"]["cost_bn"]["supply_lp"]) < 1.0)
-J = __import__("csv").DictReader(open(M.OUT / "mx24_joint_draws.csv")); J = list(J)
+J = __import__("csv").DictReader(open(M.OUT / "mx31_joint_draws.csv")); J = list(J)
 ok("V1.2 joint draws: BEV range reaches adverse costs", max(float(x["bev_diff"]) for x in J) > 400, f"max {max(float(x['bev_diff']) for x in J):.0f}")
 ok("V1.2 joint draws: solid-carbon value multiplier within 0-1", all(0 <= float(x["carbon_value_mult"]) <= 1 for x in J))
 N = A["ndc_2035"]
@@ -111,7 +111,7 @@ for k, share in (("FUSE", I.FUSION2["early_share"]), ("FUSM", I.FUSION2["mature_
     ok(f"V2.0 {k} fusion heat <= half of fusion electricity",
        SC[k]["heat_sources_twh"]["fusion_mid"] <= I.FUSION2["heat_max_frac"] * SC[k]["el_supply_twh"]["fusion"] + 1e-6)
 ok("V2.0 fusion sweep break-even reported for CP and SDG", all(A["fusion_breakeven_lcoe"].get(k) for k in ("CP", "SDG")))
-J2 = list(__import__("csv").DictReader(open(M.OUT / "mx24_joint_draws.csv")))
+J2 = list(__import__("csv").DictReader(open(M.OUT / "mx31_joint_draws.csv")))
 ok("V2.0 joint draws: early fusion within 100-145", all(100 <= float(x["fusion_early"]) <= 145 for x in J2))
 ok("V2.0 joint draws: mature fusion within 45-80", all(45 <= float(x["fusion_mature"]) <= 80 for x in J2))
 ok("V2.0 joint draws: shale leakage within 1-4%", all(0.01 <= float(x["shale_leak"]) <= 0.04 for x in J2))
@@ -125,7 +125,7 @@ ok("512 joint draws", A["n_draws"] == 512)
 
 # --- MX V2.2 addendum: unit fuel costs and sweet spots
 import json as _json
-SW = _json.loads((M.OUT / "MX24_SweetSpot.json").read_text())
+SW = _json.loads((M.OUT / "MX31_SweetSpot.json").read_text())
 for r in SW["fuel_costs"]:
     ok(f"V2.0 {r['model']} unit fuel costs positive", all(r[k] > 0 for k in r if k != "model"))
     ok(f"V2.0 {r['model']} jet costs at least the diesel substitute", r["renewable_jet_usd_l"] >= r["renewable_diesel_usd_l"] * I.KWH_PER_L["jet"] / I.KWH_PER_L["diesel"] - 1e-9)
@@ -159,7 +159,7 @@ ok("V2.1 SDG and HTG within 1% of each other at central costs",
 DS = SW["diesel"]
 ok("V2.1 diesel pre-tax below retail and above the substitute", DS["retail_usd_l"] > DS["pretax_usd_l"] > DS["rows"][2]["usd_l"])
 ok("V2.1 diesel spending share between 0 and 1", 0 < DS["diesel_share_of_spend"] < 1)
-DJ = _json.loads((M.OUT / "MX24_Desert.json").read_text())
+DJ = _json.loads((M.OUT / "MX31_Desert.json").read_text())
 ok("V2.1 reverse osmosis cheaper than every MED option", all(w["ro_usd_m3"] < min(w["med_htgr_reject_usd_m3"], w["med_solar_heat_low_usd_m3"]) for w in DJ["water"]))
 ok("V2.1 staple and energy crops cannot pay for desalinated water", all(not c["viable_with_ro"] for c in DJ["crops"] if c["revenue_usd_ha"] < 5000))
 ok("V2.1 joint draws include HTG", "HTG" in A["joint"] and "SDG_minus_HTG" in A["joint"])
@@ -199,8 +199,8 @@ ok("V2.2 storage-adjusted cost = central + adder for every model",
 
 # ---------------------------------------------------------------- MX V2.3 checks (2010-2025 weather)
 import numpy as np, pandas as pd, mx3_dispatch as D3
-REN_J = json.loads((M.OUT / "mx24_renewables.json").read_text()); CAL = json.loads((M.OUT / "mx24_wind_calibration.json").read_text())
-NP = pd.read_csv(M.OUT / "mx24_national_profiles.csv.gz")
+REN_J = json.loads((M.OUT / "mx31_renewables.json").read_text()); CAL = json.loads((M.OUT / "mx31_wind_calibration.json").read_text())
+NP = pd.read_csv(M.OUT / "mx31_national_profiles.csv.gz")
 ok("V2.3 16 weather years, 140,256 hours, no gaps", len(NP) == 140256 and REN_J["years"] == list(range(2010, 2026)) and not NP.isna().any().any())
 ok("V2.3 hourly capacity factors within 0-1", bool(((NP[["pv", "onw", "osw_fixed", "osw_float"]] >= 0) & (NP[["pv", "onw", "osw_fixed", "osw_float"]] <= 1)).all().all()))
 ok("V2.3 LP capacity factors equal the 16-year profile means",
@@ -212,7 +212,7 @@ ok("V2.3 calibration holds out of sample (2018-19, 2021-22 within 0.02)",
    all(abs(v - CAL["observed_fleet_cf"]) < 0.02 for v in CAL["fleet_cf_by_period"].values()))
 ok("V2.3 Isthmus station confirms reanalysis underestimates wind there", CAL["isthmus_station_ratio"] > 1.0, f"{CAL['isthmus_station_ratio']:.2f}")
 ok("V2.3 solar resource agrees with NASA POWER within 10%", abs(CAL["solar_era5_to_nasa_median"] - 1) < 0.10, f"{CAL['solar_era5_to_nasa_median']:.3f}")
-DP = A["dispatch16"]; G = pd.read_csv(M.OUT / "mx24_dispatch_grid.csv")
+DP = A["dispatch16"]; G = pd.read_csv(M.OUT / "mx31_dispatch_grid.csv")
 for k in M.MODELS:
     g = G[G.scenario == k]
     ok(f"V2.3 {k} dispatch design is the least-cost grid point", abs(DP[k]["firming_cost_bn"] - g.firming_cost_bn.min()) < 1e-6)
@@ -231,7 +231,7 @@ ok("V2.3 battery returns no more than 88% of what it stores", dsc <= chg * D3.D[
 
 # ---------------------------------------------------------------- MX V2.4 checks (cascade, cattle, hydrogen closure)
 import mx4_cascade as X4, mx4_h2close as H4
-HC = A["h2_closure"]; CA = A["cascade"]; SITE = pd.read_csv(M.OUT / "mx24_site_heating.csv")
+HC = A["h2_closure"]; CA = A["cascade"]; SITE = pd.read_csv(M.OUT / "mx31_site_heating.csv")
 ok("V2.4 site heating covers 16 full years at eight sites", len(SITE) == 8 and (SITE.days == 5844).all())
 ok("V2.4 tank heat with sun never exceeds tank heat without sun",
    all((SITE[f"{u}_kwh_m2_yr"] <= SITE[f"{u}_kwh_m2_yr_no_sun"] + 1e-9).all() for u in ("shrimp", "fish", "asparagopsis")))
@@ -239,8 +239,9 @@ ok("V2.4 Asparagopsis tank heat (MWh/t) is the coastal mean over productivity",
    abs(A["asp_tank_mwh_t"] - SITE[SITE.coastal].asparagopsis_kwh_m2_yr.mean() / (I.ASP["kg_dw_m2_day"] * 365)) < 1e-6)
 for k in M.MODELS:
     T = CA[k]["total"]
-    ok(f"V2.4 {k} cascade uses no more heat than the sources give", T["heat_used_twh"] <= T["supply_twh"] + 1e-9)
-    ok(f"V2.4 {k} cascade heat is conserved (used + unused = supply)", abs(T["heat_used_twh"] + T["heat_unused_twh"] - T["supply_twh"]) < 1e-9)
+    ok(f"V2.4 {k} cascade uses no more heat than the sources give (plus evaporator condenser heat)", T["heat_used_twh"] <= T["supply_twh"] + T.get("evaporation_recycled_twh", 0.0) + 1e-9)
+    ok(f"V2.4 {k} cascade heat is conserved (used + unused = supply + evaporator condenser heat passed on)",
+       abs(T["heat_used_twh"] + T["heat_unused_twh"] - T["supply_twh"] - T.get("evaporation_recycled_twh", 0.0)) < 1e-9)
     ok(f"V2.4 {k} no use gets more heat than it needs",
        all(u["heat_twh"] <= v + 1e-9 for u in CA[k]["uses"] for kk, v in
            (("asparagopsis_drying", T["demand_twh"]["asp_drying"]), ("shrimp", T["demand_twh"]["shrimp"]), ("fish", T["demand_twh"]["fish"]),
@@ -260,11 +261,99 @@ ok("V2.4 cattle abatement: low case below central, both below total enteric meth
 ok("V2.4 warm-air drying needs more seaweed than freeze drying (bromoform loss)", ct["central"]["asparagopsis_t_dry"] > ct["freeze_dry_t_dry"])
 ok("V2.4 cattle abatement is not in transport emissions",
    all(abs(SC[k]["transport_emissions_mt"] - sum(SC[k]["emissions_mt"].values())) < 1e-9 for k in M.MODELS))
-inv = pd.read_csv(M.OUT / "mx24_h2_inventory_daily.csv")
+# ---------------------------------------------------------------- MX V2.7 checks (cyclic hydrogen store, allowance, emissions, reference costs)
+LCAp = I.FIRM_LCA; CMP = json.loads((M.OUT / "MX31_Compare.json").read_text())["mexico"]
+for k in M.MODELS:
+    h = HC[k]
+    ok(f"V2.7 {k} hydrogen store ends the 16 years as full as it began", abs(h["inventory_end_t"] - h["inventory_start_t"]) < 1e-3 * h["storage_tonnes"] / 1e3 + 1e-3,
+       f"{h['inventory_start_t']:.3f} vs {h['inventory_end_t']:.3f} t")
+    ok(f"V2.7 {k} hydrogen store never runs below zero", h["inventory_min_t"] >= -1e-6)
+    ok(f"V2.7 {k} Table 1 reconciles: annual cost + adder = final cost", abs(SC[k]["integrated_cost_bn"] + h["adder_closed_bn"] - h["cost_closed_bn"]) < 1e-6)
+    ok(f"V2.7 {k} adder = LP hydrogen + firming plant + caverns - allowance",
+       abs(h["lp_h2_cost_bn"] + h["firming_ex_fuel_bn"] + h["h2_infra_cost_bn"] - h["lp_firming_allowance_bn"] - h["adder_closed_bn"]) < 1e-6)
+    x_ = M.run_scenario(base, next(q for q in M.SCENARIOS if q["name"] == k))["x"]; f_ = base["ELEC"]["vre_firming"]
+    want = (f_ * (1.25 * x_["pv"] + x_["onw"] + 0.5 * sum(v for n, v in x_.items() if n.startswith("osw_"))) + base["ELEC"]["storage_firm"] * x_["stor"]) / 1e3
+    ok(f"V2.7 {k} allowance removed is the one the LP charges", abs(M.firming_allowance_bn(base["ELEC"], SC[k]) - want) < 1e-9)
+    for c in ("present", "partial", "deep"):
+        a = h["emissions_added_mt"][c]
+        ok(f"V2.7 {k} final {c} emissions = closed LP + firming plant + nutrients",
+           abs(h["emissions_lp_by_lca_mt"][c] + sum(a[q] for q in ("overbuild", "batteries", "turbines", "caverns", "hydrogen_plants", "spare_power_h2_leakage", "flat_storage_replaced", "fertilizer_beyond_liquids", "haulage"))
+               - h["emissions_by_lca_mt"][c]) < 1e-9)
+    ok(f"V2.7 {k} reference technology costs are above target costs", CMP["reference_closed_bn"][k] > h["cost_closed_bn"])
+# ---------------------------------------------------------------- MX V2.8 checks
+OW = CMP["ownership"]
+ok("V2.8 reference case uses the reference battery-car ownership cost", OW["ref_params_bev_diff"] == I.BEV_DIFF["reference"], f"US${OW['ref_params_bev_diff']:.0f} per vehicle-year")
+_rb = M.apply_progress(M.default_params(), I.PROGRESS["reference"]); _rb["bev_diff"] = I.BEV_DIFF["reference"]
+RCS = pd.read_csv(M.OUT / "mx31_reference_costs.csv").set_index("scenario")
+for k in M.MODELS:
+    _r = M.run_scenario(_rb, next(q for q in M.SCENARIOS if q["name"] == k))
+    ok(f"V2.8 {k} full reference annual cost equals a run with reference levers and reference cars", abs(_r["integrated_cost_bn"] - RCS.loc[k, "lp_annual_bn"]) < 1e-6)
+    E_ = SC[k]["emissions_by_lca_mt"]["present"]; lk = SC[k]["h2_mt"]; tot_h2 = lk["electrolysis"] + lk["steam_electrolysis"] + lk["sulfur_iodine"]
+    ok(f"V2.8 {k} electrolytic hydrogen carries the same leakage as pyrolysis hydrogen", abs(E_["hydrogen_leakage"] - tot_h2 * I.PYRO["h2_leak"] * I.PYRO["gwp_h2"]) < 1e-9)
+    b_ = {}; n_, _p = D3.simulate(SC[k], base["ELEC"], I.SEASON_HOURLY, prof, loc, HC[k]["overbuild"], HC[k]["overbuild"])
+    D3.battery(n_, HC[k]["batt_gwh"], HC[k]["batt_gwh"] / D3.D["batt_hours"], D3.D["batt_rt"], ends=b_)
+    ok(f"V2.8 {k} batteries end the 16 years as full as they began", abs(b_["start_gwh"] - b_["end_gwh"]) < 1e-9, f"{b_['start_gwh']:.3f} GWh")
+ok("V2.8 liquid routes supplied by the LP leave out process energy, ethanol routes keep it",
+   abs(I.LCA_CASES["present"]["liq_mult_net"] - (1 - I.LIQ_COMPONENTS["process_energy"][0])) < 1e-12 and I.LCA_CASES["present"]["liq_mult"] == 1.0)
+# ---------------------------------------------------------------- MX V3.1 checks
+for k in M.MODELS:
+    _c = HC[k]["carbon_eol_co2_mt"]
+    ok(f"V3.1 {k} sold pyrolysis carbon oxidizes in the central emissions only where carbon is made", (_c > 0) == (k in ("SDG", "HTG")) and _c <= HC[k]["carbon_mt"] * 44 / 12 + 1e-9, f"{_c:.2f} Mt")
+# ---------------------------------------------------------------- MX V3.0 checks
+VJ = json.loads((M.OUT / "MX31_Vehicles.json").read_text()); _lv = VJ["levels"]; _sm = VJ["prices_usd"]["small"]
+ok("V3.0 small-car ownership cost recomputed by hand from list prices",
+   abs((_sm["china"] - _sm["petrol"]) * 0.07 / (1 - 1.07 ** -15) - 12000 * 0.04 / 1.609344 * 0.5 - _lv["china"]) < 1e-6, f"{_lv['china']:.0f} USD/yr")
+ok("V3.0 the ownership target lies between the price-built value and the reference", _lv["china"] <= _lv["local"] <= I.BEV_DIFF["target"] < I.BEV_DIFF["reference"])
+ok("V3.0 target and reference vehicle cases reproduce the final costs",
+   all(abs(next(c["cost_lo_bn"] for c in VJ["cases"] if c["energy"] == e and c["cars"] == e) - min(CMP[q].values())) < 1e-9
+       for e, q in (("target", "closed_bn"), ("reference", "reference_closed_bn"))))
+_pc = M.apply_progress(M.default_params(), I.PROGRESS["target"]); _pc["bev_diff"] = _lv["china"]
+_r = M.run_scenario(_pc, next(q for q in M.SCENARIOS if q["name"] == "SDG"))
+ok("V3.0 a solve at the Chinese car price equals the additive case",
+   abs(_r["integrated_cost_bn"] - SC["SDG"]["integrated_cost_bn"] - OW["bev_m"] * (_lv["china"] - I.BEV_DIFF["target"]) / 1e3) < 1e-6)
+_h2 = {"htl": I.ROUTES["htl"]["h2_kg_t"] / 1e3}
+for k in M.MODELS:
+    _p0 = M.apply_progress(M.default_params(), I.PROGRESS["target"]); _p0["PYRO"] = dict(_p0["PYRO"], h2_leak=0.0)
+    _r0 = M.run_scenario(_p0, next(q for q in M.SCENARIOS if q["name"] == k)); g1, g0 = SC[k]["h2_total_mt"], _r0["h2_total_mt"]
+    ok(f"V3.0 {k} plants make the hydrogen that leaks", abs(g1 * (1 - I.PYRO["h2_leak"]) - g0) < 2e-3 * g0, f"{1e3 * (g1 - g0):.1f} kt/yr, {1e3 * (SC[k]['integrated_cost_bn'] - _r0['integrated_cost_bn']):.0f} M USD/yr")
+for k in ("SDG", "HTG"):
+    ok(f"V2.7 {k} gas ratio uses the closed model's gas", abs(CMP["shale"][k]["ratio_studied"] * HC[k]["gas_pyrolysis_tcf_yr"] - I.SHALE["studied_tcf"]) < 1e-9
+       and HC[k]["gas_pyrolysis_tcf_yr"] >= SC[k]["gas_pyrolysis_tcf_yr"] - 1e-12)
+inv = pd.read_csv(M.OUT / "mx31_h2_inventory_daily.csv")
 ok("V2.4 cavern inventory never negative and peaks near the sized capacity",
    all((inv[k] >= -1e-6).all() and inv[k].max() <= HC[k]["storage_tonnes"] * 1.0001 for k in M.MODELS))
 
+# ---------------------------------------------------------------------------------------------- MX V2.5 nutrient loop
+import numpy as _np, mx5_nutrients as N5
+V24 = {"CP": 34.120263, "REN": 33.991029, "SDG": 30.066297, "HTG": 30.23396, "FUSE": 36.018388, "FUSM": 34.497772}   # MX24_Scenarios.json
+ok("V2.5 farm-region shares sum to 1", abs(sum(r[2] for r in I.NUTRIENT_REGIONS) - 1) < 1e-12)
+ok("V2.5 aqueous-phase + char splits equal the V2.4 HTL recovery shares",
+   _np.allclose(_np.add(I.NUTRIENT_LOOP["split_aq"], I.NUTRIENT_LOOP["split_char"]), I.NPK_RECOVERY["htl"]))
+m = N5.stream_masses(I.ROUTES["htl"]["char_t_t"])
+ok("V2.5 concentrate is lighter than the raw aqueous phase and water + concentrate = aqueous phase",
+   m["conc"] < m["ap"] and abs(m["conc"] + m["water"] - m["ap"]) < 1e-12)
+NU = A["nutrients"]; POL = A["nutrient_policy"]
+for k in M.MODELS:
+    T = NU[k]["total"]
+    for e in "npk":
+        lhs = T["removed_kt"][e]; rhs = T["slurry_kt"][e] + T["char_kt"][e] + T["other_routes_kt"][e] + T["marine_kt"][e] + T["bought_kt"][e]
+        ok(f"V2.5 {k} {e.upper()} balance closes (removed = returned + marine + bought, or surplus)", rhs >= lhs - 1e-6, f"{lhs:.2f} vs {rhs:.2f} kt")
+    ok(f"V2.5 {k} regions add up to the national total", abs(sum(g["removed_kt"]["p"] for g in NU[k]["regions"]) - T["removed_kt"]["p"]) < 1e-9)
+    C5 = A["cascade"][k]["total"]
+    ok(f"V2.5 {k} evaporators take no more cascade heat than they need or than >= 70 C sources give",
+       C5["evaporation_heat_twh"] <= min(C5["evaporation_demand_twh"], C5["evaporation_hot_supply_twh"]) + 1e-9)
+    pc = {r["case"]: r for r in POL if r["scenario"] == k}
+    _b4 = M.apply_progress(M.default_params(), I.PROGRESS["target"]); _b4["nutrient_loop"] = False; _b4["PYRO"] = dict(_b4["PYRO"], h2_leak=0.0)
+    _c4 = M.run_scenario(_b4, next(q for q in M.SCENARIOS if q["name"] == k))["integrated_cost_bn"]   # V2.4 did not make up leaked hydrogen
+    ok(f"V2.5 {k} loop off and no leakage make-up reproduces the V2.4 annual cost", abs(_c4 - V24[k]) < 1e-6, f"{_c4:.6f}")
+    ok(f"V2.5 {k} a return mandate cannot be cheaper than least cost", pc["return_mandate"]["integrated_cost_bn"] >= pc["least_cost"]["integrated_cost_bn"] - 1e-9)
+    ok(f"V2.5 {k} a P and K price shock cannot lower cost", pc["pk_price_shock"]["integrated_cost_bn"] >= pc["least_cost"]["integrated_cost_bn"] - 1e-9)
+    ok(f"V2.5 {k} the mandate returns more P than least cost", pc["return_mandate"]["p_returned_share"] >= pc["least_cost"]["p_returned_share"] - 1e-12)
+opts = A["nutrient_lp_terms"]
+ok("V2.5 field residue adder >= full purchase cost of its nutrients (replacement is owed)",
+   all(opts["tier_adder"][j] >= float(_np.dot(base["BIOMASS"]["npk"][j], N5.fert_prices(base))) - 1e-9 for j in I.FIELD_TIERS))
+
 lines = [f"{'PASS' if c else 'FAIL'}  {n}  {d}" for n, c, d in checks]
-(M.OUT / "MX24_VALIDATION.txt").write_text("\n".join(lines) + f"\n{sum(c for _, c, _ in checks)}/{len(checks)} checks passed\n")
+(M.OUT / "MX31_VALIDATION.txt").write_text("\n".join(lines) + f"\n{sum(c for _, c, _ in checks)}/{len(checks)} checks passed\n")
 print("\n".join(lines)); print(f"{sum(c for _, c, _ in checks)}/{len(checks)} checks passed")
 sys.exit(0 if all(c for _, c, _ in checks) else 1)

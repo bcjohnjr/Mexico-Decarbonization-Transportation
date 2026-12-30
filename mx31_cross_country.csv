@@ -1,0 +1,12 @@
+country,model,system,technology,ownership,pct_2025,pct_high,note
+Mexico,MX V3.1,US$31.4-37.1 bn,2050 targets,yes,-61.1 to -54.2,-65.2 to -59.0,six pathways; hourly firming included
+Mexico,MX V3.1,US$60.4-66.2 bn,reference,yes,-25.4 to -18.2,-33.2 to -26.8,six pathways at reference energy and battery-car ownership costs
+United States,V9.18,US$667.1 bn,reference,yes,-1.4,-33.8,saves US$9.2 bn at late-2025 prices and US$340.6 bn in the higher-price scenario
+United States,"V9.19, target costs",US$445.45 bn,2050 targets,yes,-34.1,,upper case: 75% progress to lower-cost endpoints saves US$231 bn at late-2025 prices
+China,CN v1.7,US$322.28 bn,reference,yes,-19.5,-41.1,conservative resource case saves 2.7%
+Russia,V17,US$82.8 bn,reference,yes,+32.3,,owner-inclusive solution US$20.2 bn dearer; percentage uses the repository's petroleum reference (US$62.6 bn)
+Canada,V7,CAD 87.23 bn,2050 targets,yes,+3.6,-39.4,with HTGR extension; the fully renewable winter-inclusive system costs CAD 90.51 bn (+7.5% / -37.2%)
+Australia,Dec 2026,A$80 bn,2050 targets,yes,+23.6,-8.0,hourly verified; 27% cheaper at October-2026 prices (A$109.5 bn); median of draws A$89.8 bn
+Spain,V24.0,EUR 54.18 bn,2050 targets,yes,+35.9,-10.1,optimistic design; high basis is the September-2026 road-price peak
+United Kingdom,v1.0.0,GBP 56.2 bn,2050 targets,yes,+51.9,-12.9,keeps half of jet fuel fossil; fully renewable aviation GBP 89.5 bn; median of draws GBP 68.4 bn
+France,Nov 2026,-,2050 targets,-,,,no whole-system total: heavy trucks EUR 11.1 bn against EUR 14.4 bn for diesel trucks (-23%)

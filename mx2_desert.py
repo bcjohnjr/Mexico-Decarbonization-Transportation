@@ -1,11 +1,11 @@
 """MX V2.2 desert reclamation screen: desalinated water (reverse osmosis or multi-effect distillation) for uncultivated coastal desert
 in Baja California and Sonora, against what each crop can pay, and how much HTL char and pyrolysis carbon the reclaimed soil could take.
 
-    python mx2_desert.py   -> MX24_Desert.json, mx24_desert_water.csv, mx24_desert_crops.csv
+    python mx2_desert.py   -> MX31_Desert.json, mx31_desert_water.csv, mx31_desert_crops.csv
 This is a screen beside the least-cost model (it does not change the 2050 transport results)."""
 import csv, json, copy
 from pathlib import Path
-import mx1_inputs as I, mx1_model as M
+import mx1_inputs as I, mx1_model as M, mx5_nutrients as N5
 
 OUT = Path(__file__).resolve().parent
 
@@ -28,7 +28,7 @@ def main():
         water.append(dict(model=k, electricity_usd_mwh=el, ro_usd_m3=ro, med_solar_heat_usd_m3=med_solar,
                           med_solar_heat_low_usd_m3=med_solar_lt, med_htgr_reject_usd_m3=med_reject,
                           ro_kwh_e_m3=D["ro"]["kwh_e_m3"] + D["conveyance"]["kwh_e_m3"]))
-    with open(OUT / "mx24_desert_water.csv", "w", newline="") as f:
+    with open(OUT / "mx31_desert_water.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(water[0])); w.writeheader(); w.writerows(water)
     ro_cp = next(x["ro_usd_m3"] for x in water if x["model"] == "CP")
     crops = []
@@ -36,7 +36,7 @@ def main():
         afford = (rev - cost) / m3
         crops.append(dict(crop=nm, revenue_usd_ha=rev, non_water_cost_usd_ha=cost, water_m3_ha=m3, affordable_water_usd_m3=afford,
                           ro_water_bill_usd_ha=ro_cp * m3, viable_with_ro=afford >= ro_cp))
-    with open(OUT / "mx24_desert_crops.csv", "w", newline="") as f:
+    with open(OUT / "mx31_desert_crops.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(crops[0])); w.writeheader(); w.writerows(crops)
     # HTGR condenser heat: water it could distil and berry-equivalent area
     H = base["HTGR"]; hrs = 8760 * H["cf"]; steam = H["mwt"] * (1 - H["f_pyro"])
@@ -48,17 +48,19 @@ def main():
     for k, r in res.items():
         char = r["x"]["htl"] * base["ROUTES"]["htl"]["char_t_t"]                       # Mt/yr
         carb = r["carbon_mt"]
-        soil[k] = dict(htl_char_mt=char, pyro_carbon_mt=carb,
+        dd = N5.run_one(base, r)["desert_debit"]   # MX V2.5: land-residue char in the desert takes its P and K off the farms
+        soil[k] = dict(htl_char_mt=char, pyro_carbon_mt=carb, char_p_kt=dd["p_kt"], char_k_kt=dd["k_kt"], char_n_kt=dd["n_kt"],
+                       char_nutrient_replacement_bn=dd["replace_bn"],
                        char_area_kha=char * 1e6 / I.SOIL_AMEND["htl_char_t_ha"] / 1e3,
                        carbon_area_kha=carb * 1e6 / I.SOIL_AMEND["pyro_carbon_t_ha"] / 1e3,
                        spread_cost_bn=(char + carb) * I.SOIL_AMEND["spread_usd_t"] / 1e3)
     blk = I.DESAL["reclaim_block_ha"]; berry = I.CROPS_DESERT[0]
-    js = dict(version="MX V2.2", water=water, crops=crops, htgr_reject_twh=reject_twh, htgr_med_m3_yr=med_m3,
+    js = dict(version="MX V3.1", water=water, crops=crops, htgr_reject_twh=reject_twh, htgr_med_m3_yr=med_m3,
               htgr_med_berry_kha=med_m3 / berry[3] / 1e3, soil=soil,
               block=dict(ha=blk, berries_water_km3=blk * berry[3] / 1e9,
                          berries_ro_twh=blk * berry[3] * (D["ro"]["kwh_e_m3"] + D["conveyance"]["kwh_e_m3"]) / 1e9,
                          berries_water_bn=blk * berry[3] * ro_cp / 1e9))
-    (OUT / "MX24_Desert.json").write_text(json.dumps(js, indent=1, default=float))
+    (OUT / "MX31_Desert.json").write_text(json.dumps(js, indent=1, default=float))
     return js
 
 

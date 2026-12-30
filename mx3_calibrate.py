@@ -1,5 +1,5 @@
 """MX V2.3: calibrates reanalysis wind speed against the reported output of Mexico's wind fleet, and checks it against
-NOAA ISD/GHCNh station winds. Writes mx24_wind_calibration.json and mx24_wind_station_check.csv.
+NOAA ISD/GHCNh station winds. Writes mx31_wind_calibration.json and mx31_wind_station_check.csv.
 
 Target: 19.9 TWh of wind generation in 2024 [S81] from about 7.5 GW [S82] -> fleet capacity factor 0.303 (net of curtailment).
 The fleet is modelled with 2010s-vintage turbines (80 m hub, 340 W/m2) [A] at reanalysis cells weighted by installed capacity:
@@ -65,13 +65,13 @@ def main(W):
     obs = OBS_TWH * 1e6 / (FLEET_GW * 1e3 * 8760)
     cal = brentq(lambda c: fleet_cf(D, c, (2023, 2024)) - obs, 0.8, 1.6)
     chk = {f"{a}-{b}": fleet_cf(D, cal, (a, b)) for a, b in ((2018, 2019), (2021, 2022), (2023, 2024))}
-    sc = station_check(W); sc.round(3).to_csv(HERE / "mx24_wind_station_check.csv", index=False)
-    so = solar_check(W); so.round(4).to_csv(HERE / "mx24_solar_check.csv", index=False)
+    sc = station_check(W); sc.round(3).to_csv(HERE / "mx31_wind_station_check.csv", index=False)
+    so = solar_check(W); so.round(4).to_csv(HERE / "mx31_solar_check.csv", index=False)
     out = dict(factor={"_onshore": round(cal, 4), "_offshore": 1.0}, observed_fleet_cf=obs, fleet_cf_by_period=chk,
                solar_era5_to_nasa_median=float(so.ratio_era5_to_nasa.median()), solar_hourly_corr_median=float(so.hourly_corr.median()),
                station_median_ratio=float(sc.ratio.median()), isthmus_station_ratio=float(sc.loc[sc.site == "oax_salina", "ratio"].iloc[0]),
                note="onshore reanalysis wind x factor; offshore uncorrected")
-    (HERE / "mx24_wind_calibration.json").write_text(json.dumps(out, indent=1))
+    (HERE / "mx31_wind_calibration.json").write_text(json.dumps(out, indent=1))
     return out
 
 

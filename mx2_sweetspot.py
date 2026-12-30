@@ -1,6 +1,6 @@
 """MX V2.2 addendum: unit fuel costs in each model against 2026 prices, and the 'sweet spot' of each model.
 
-Writes MX24_SweetSpot.json, mx24_fuel_costs.csv, mx24_sweet_gas.csv, mx24_sweet_leak.csv, mx24_sweet_sargassum.csv.
+Writes MX31_SweetSpot.json, mx31_fuel_costs.csv, mx31_sweet_gas.csv, mx31_sweet_leak.csv, mx31_sweet_sargassum.csv.
 Unit fuel costs are LP shadow prices (marginal cost of one more unit of each end-use fuel at 2050 target costs)."""
 import csv, json, copy
 from pathlib import Path
@@ -41,7 +41,7 @@ def fuel_costs(base, petro):
                 jet_model_counterfactual_usd_l=I.JET_USD_L, saf_2026_usd_l=F["saf_2026_usd_t"] / 1000 * F["saf_kg_l"],
                 jet_2026_usd_mwh=jet_l(F["jet_2026_usd_bbl"]) / K["jet"] * 1e3,
                 saf_2026_usd_mwh=F["saf_2026_usd_t"] / 1000 * F["saf_kg_l"] / K["jet"] * 1e3)
-    with open(OUT / "mx24_fuel_costs.csv", "w", newline="") as f:
+    with open(OUT / "mx31_fuel_costs.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     return rows, comp, res
 
@@ -54,7 +54,7 @@ def gas_sweep(base, cp_cost):
         rows.append(dict(gas_usd_mmbtu=float(pr), sdg_cost_bn=r["integrated_cost_bn"], sdg_minus_cp_bn=r["integrated_cost_bn"] - cp_cost,
                          pyrolysis_h2_mt=r["h2_mt"]["pyrolysis"], gas_bcfd=r["fossil_gas"]["pyrolysis_feed_bcfd"],
                          emissions_mt=r["transport_emissions_mt"]))
-    with open(OUT / "mx24_sweet_gas.csv", "w", newline="") as f:
+    with open(OUT / "mx31_sweet_gas.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     be = None
     for a, b in zip(rows, rows[1:]):
@@ -73,7 +73,7 @@ def leak_sweep(base, cp):
         d_cost = cp["integrated_cost_bn"] - r["integrated_cost_bn"]; d_em = r["transport_emissions_mt"] - cp["transport_emissions_mt"]
         rows.append(dict(leak=lk, sdg_emissions_mt=r["transport_emissions_mt"], extra_vs_cp_mt=d_em,
                          breakeven_carbon_usd_t=(d_cost * 1e9 / (d_em * 1e6)) if d_em > 1e-9 else None))
-    with open(OUT / "mx24_sweet_leak.csv", "w", newline="") as f:
+    with open(OUT / "mx31_sweet_leak.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     return rows
 
@@ -91,7 +91,7 @@ def sargassum_sweep(base, central):
                 rows.append(dict(supply=cap_name, cap_mt_dry=cap, gate_fee_usd_t_wet=v, model=k,
                                  beach_mt_dry=r["sargassum_beach_mt_dry"], cost_bn=r["integrated_cost_bn"],
                                  change_vs_central_bn=r["integrated_cost_bn"] - central[k]["integrated_cost_bn"]))
-    with open(OUT / "mx24_sweet_sargassum.csv", "w", newline="") as f:
+    with open(OUT / "mx31_sweet_sargassum.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     be = {}
     for sup in ("Mexico2026", "Mexico", "Caribbean"):
@@ -117,7 +117,7 @@ def pyro_frontier(base, cp):
         de = b["emissions_mt"] - a["emissions_mt"]
         b["marginal_usd_per_t_co2e"] = (b["saving_vs_cp_bn"] - a["saving_vs_cp_bn"]) * 1e3 / de if de > 1e-9 else None
     rows[0]["marginal_saving_usd_kg"] = rows[0]["marginal_usd_per_t_co2e"] = None
-    with open(OUT / "mx24_sweet_pyrolysis.csv", "w", newline="") as fh:
+    with open(OUT / "mx31_sweet_pyrolysis.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     return rows
 
@@ -131,7 +131,7 @@ def fusion_grid(base, cp_cost):
             else:
                 c = run(base, "FUSE", fusion_lcoe=lcoe, fusion_cap_share=sh, fusion_force=True)["integrated_cost_bn"]
             rows.append(dict(fusion_lcoe=lcoe, share=sh, cost_bn=c, change_vs_cp_bn=c - cp_cost))
-    with open(OUT / "mx24_sweet_fusion.csv", "w", newline="") as fh:
+    with open(OUT / "mx31_sweet_fusion.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     best = {}
     for lcoe in sorted({r["fusion_lcoe"] for r in rows}):
@@ -143,7 +143,7 @@ def fusion_grid(base, cp_cost):
 
 
 def fusion_spot():
-    rows = list(csv.DictReader(open(OUT / "mx24_fusion_sweep.csv"))); out = {}
+    rows = list(csv.DictReader(open(OUT / "mx31_fusion_sweep.csv"))); out = {}
     for pol in ("CP", "SDG"):
         rr = [r for r in rows if r["policy"] == pol]
         cap_gw = max(float(r["fusion_gw"]) for r in rr)
@@ -173,7 +173,7 @@ def diesel(fc, petro_all):
         rows.append(dict(item=f"Renewable substitute delivered, {lab} margins, with VAT and IEPS", usd_l=(dl + ieps) * (1 + vat) / fx,
                          mxn_l=(dl + ieps) * (1 + vat), rel_pretax=(dl + ieps) * (1 + vat) / (pretax * fx),
                          rel_retail=(dl + ieps) * (1 + vat) / R["diesel_mxn_l"]))
-    with open(OUT / "mx24_diesel.csv", "w", newline="") as f:
+    with open(OUT / "mx31_diesel.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     pc = petro_all["nov2026"]; pr = pc["prices_usd_mwh"]
     spend = {k: pc["fuel_twh"][k] * pr[k] / 1e3 for k in pc["fuel_twh"]}
@@ -190,13 +190,14 @@ def prospective(central):
         r = central[k] if k in central else run(base_g, k)
         for case, e in r["emissions_by_lca_mt"].items():
             rows.append(dict(model=k, case=case, electricity=e["electricity"], pyrolysis_h2=e["pyrolysis_h2"], liquids=e["liquids"],
-                             residual_gas=e["residual_gas"], total=e["total"],
+                             hydrogen_leakage=e["hydrogen_leakage"], residual_gas=e["residual_gas"], total=e["total"],
                              total_with_eol_carbon=e["total"] + r["carbon_eol_co2_mt"],
                              total_all_carbon_oxidized=e["total"] + r["carbon_mt"] * 44.0 / 12.0,
                              total_liquids_unchanged=e["total"] - e["liquids"] + r["emissions_by_lca_mt"]["present"]["liquids"],
-                             **{f"liq_{c}": r["emissions_by_lca_mt"]["present"]["liquids"] * v[0] * (1.0 if case == "present" else
+                             **{f"liq_{c}": (r["liquids_route_intensity_mt"]["ethanol"] + (r["liquids_route_intensity_mt"]["explicit_energy"] if c != "process_energy" else 0.0))
+                                * v[0] * (1.0 if case == "present" else
                                 v[1] if case == "partial" else v[2]) for c, v in I.LIQ_COMPONENTS.items()}))
-    with open(OUT / "mx24_prospective_emissions.csv", "w", newline="") as f:
+    with open(OUT / "mx31_prospective_emissions.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     return rows
 
@@ -226,7 +227,7 @@ def main():
               qroo_2026_all_usd_t_wet=I.SARG_2026["cleanup_cost_2026_mxn"] / I.FX_MXN_USD / I.SARG_2026["collected_t_wet"],
               hotel_usd_t_wet=[v / I.SARG_2026["bulk_t_m3"] for v in I.SARG_2026["hotel_usd_m3"]],
               collected_2026_mt_dry=I.SARG_2026["collected_t_wet"] * I.BEACH_SARG["dm"] / 1e6))
-    (OUT / "MX24_SweetSpot.json").write_text(json.dumps(js, indent=1, default=float))
+    (OUT / "MX31_SweetSpot.json").write_text(json.dumps(js, indent=1, default=float))
     return js
 
 

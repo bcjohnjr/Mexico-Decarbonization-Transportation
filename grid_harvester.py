@@ -4,6 +4,8 @@ The module makes the previously external engineering numbers reviewable inside t
 software. It is a screening model, not sea-trial validation. Energy terms are calibrated to the
 reference 1.44-ha cycle reported in the engineering design, then concentration sensitivity is
 computed explicitly from slurry flow and hose diameter scaling.
+
+Authorship: C. Pahl wrote most of the Grid Harvester code.
 """
 from __future__ import annotations
 import json, math

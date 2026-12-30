@@ -8,10 +8,10 @@ site, into hourly capacity factors:
     smoothed for a wind farm, air density from temperature and pressure, 15 % wake/availability/electrical losses [A];
   * offshore wind: 150 m hub, 330 W/m2 turbine, 12 % losses [A];
   * concentrated solar heat: direct normal irradiance (kWh/m2) as the resource for solar towers.
-A wind-speed calibration factor (mx24_wind_calibration.json) is applied to the reanalysis wind, set in mx3_calibrate.py against the
+A wind-speed calibration factor (mx31_wind_calibration.json) is applied to the reanalysis wind, set in mx3_calibrate.py against the
 reported output of Mexico's existing wind fleet and checked against NOAA station winds.
 
-Writes mx24_site_cf.csv.gz (hourly CF per site and technology, UTC) and mx24_site_summary.csv.
+Writes mx31_site_cf.csv.gz (hourly CF per site and technology, UTC) and mx31_site_summary.csv.
 Usage: python mx3_weather.py PATH/TO/weather_data
 """
 import sys, json
@@ -90,7 +90,7 @@ def offshore(d, cal=1.0):
     return wind_cf(v, air_density(d), OFW), v
 
 
-def main(W, cal_file=HERE / "mx24_wind_calibration.json"):
+def main(W, cal_file=HERE / "mx31_wind_calibration.json"):
     W = Path(W); idx = pd.read_csv(W / "era5_complete_index.csv").drop_duplicates("site").set_index("site")
     cal = json.loads(Path(cal_file).read_text())["factor"] if Path(cal_file).exists() else {}
     cols = {}; summ = []
@@ -114,8 +114,8 @@ def main(W, cal_file=HERE / "mx24_wind_calibration.json"):
             cols[f"dni|{s}"] = d.direct_normal_irradiance.values / 1000.0     # kW/m2
         summ.append(row)
     df = pd.DataFrame(cols); df.insert(0, "timestamp_utc", t.dt.strftime("%Y-%m-%dT%H:%MZ").values)
-    df.round(4).to_csv(HERE / "mx24_site_cf.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
-    pd.DataFrame(summ).round(4).to_csv(HERE / "mx24_site_summary.csv", index=False)
+    df.round(4).to_csv(HERE / "mx31_site_cf.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    pd.DataFrame(summ).round(4).to_csv(HERE / "mx31_site_summary.csv", index=False)
     return df, pd.DataFrame(summ)
 
 

@@ -1,7 +1,7 @@
 """MX V2.2 maps (schematic) drawn from Natural Earth 10m (1:10,000,000) boundaries, coastline and roads (public domain) and model outputs.
 
-    python mx1_maps.py   -> MX24_Figure_7.tif (national system), MX24_Figure_S6.tif (electric highways),
-                            MX24_Figure_S7.tif (seaweed and Sargassum), MX24_Figure_S8.tif (bamboo, hemp, residues)
+    python mx1_maps.py   -> MX31_Figure_7.tif (national system), MX31_Figure_S6.tif (electric highways),
+                            MX31_Figure_S7.tif (seaweed and Sargassum), MX31_Figure_S8.tif (bamboo, hemp, residues)
 
 Locations of hubs, farms and corridors are schematic candidates, not siting decisions. No labels are drawn on top of
 mapped elements: names and totals sit in legends and side panels.
@@ -149,7 +149,7 @@ def fill_states(ax, states, codes, **kw):
 
 
 def load():
-    S = json.loads((OUT / "MX24_Scenarios.json").read_text()); return S
+    S = json.loads((OUT / "MX31_Scenarios.json").read_text()); return S
 
 
 def side_text(fig, x, y, lines, size=7.5):
@@ -187,7 +187,7 @@ def fig7(S):
                Line2D([], [], marker="P", ls="none", color="#D55E00", label="Geothermal fields"),
                Line2D([], [], marker="*", ls="none", ms=10, color="#6A3D9A", label="Laguna Verde (kept)"),
                Line2D([], [], marker="h", ls="none", ms=7, color="#D55E00", mec="black", label="HTGR hub candidates (HTG model)"),
-               Patch(fc="none", ec="#4A4A4A", label="Shale basins studied (SDG)"),
+               Patch(fc="none", ec="#4A4A4A", label="Shale basins studied (SDG, HTG)"),
                Patch(fc="none", ec="#9E9E9E", ls=":", label="Tampico-Misantla (excluded)"),
                Line2D([], [], color="#C62828", lw=1.6, label="Electric-highway corridors"),
                Line2D([], [], color="#8A8A8A", lw=0.6, label="Federal highways"),
@@ -196,11 +196,12 @@ def fig7(S):
                Line2D([], [], color="#8B5A2B", lw=3.0, label="Beach-cast Sargassum coast"),
                Patch(fc="none", ec="#8B5A2B", ls=":", label="Offshore Sargassum interception")]
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.665, 0.99), handlelength=1.4)
-    side_text(fig, 0.67, 0.22, ["SDG 2050 (cheapest model)", f"Solar {sd['gw']['solar']:.0f} GW; wind {sd['gw']['onshore_wind']:.0f} GW",
+    hs_ = json.loads((OUT / "MX31_Analysis.json").read_text())["h2_closure"]["SDG"]   # MX V2.7: final gas and emissions
+    side_text(fig, 0.67, 0.22, ["SDG in 2050 (the model mapped)", f"Solar {sd['gw']['solar']:.0f} GW; wind {sd['gw']['onshore_wind']:.0f} GW",
                                 f"Solar process heat {sd['heat_sources_twh']['csp_high'] + sd['heat_sources_twh']['csp_mid']:.0f} TWh$_{{th}}$/yr",
-                                f"Shale gas {sd['gas_pyrolysis_tcf_yr']:.2f} Tcf/yr", f"Hydrogen {sd['h2_total_mt']:.2f} Mt/yr",
-                                f"Emissions {sd['transport_emissions_mt']:.1f} Mt CO2e/yr"], size=7)
-    return fig, "MX24_Figure_S14.tif"
+                                f"Shale gas {hs_['gas_pyrolysis_tcf_yr']:.2f} Tcf/yr", f"Hydrogen {sd['h2_total_mt'] + hs_['lp_extra_h2_mt']:.2f} Mt/yr",
+                                f"Emissions {hs_['emissions_by_lca_mt']['present'] + hs_['carbon_eol_co2_mt']:.1f} Mt CO$_2$e/yr"], size=7)
+    return fig, "MX31_Figure_S14.tif"
 
 
 # ------------------------------------------------------------------------------------------------ S6 electric highways
@@ -219,7 +220,7 @@ def figS6(S):
                                 "routed on the federal highway network",
                                 f"Wire electricity {lc['ers_wire_twh']:.1f} TWh/yr (all models)",
                                 f"{I.VEH['ers_trucks_m']*1e3:.0f} thousand catenary trucks (assumed)"])
-    return fig, "MX24_Figure_S6.tif"
+    return fig, "MX31_Figure_S6.tif"
 
 
 # ------------------------------------------------------------------------------------------------ S7 marine
@@ -238,7 +239,7 @@ def figS7(S):
     handles.append(Patch(fc="#8B5A2B", alpha=0.5, label=f"Quintana Roo Sargassum\ninterception; {des['sargassum_mt_dry']:.2f} Mt/yr"))
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.625, 0.97), fontsize=7, handlelength=1.2, title="Design build (DES), dry mass", title_fontsize=7)
     side_text(fig, 0.63, 0.22, ["No model selects offshore wind,", "seaweed or Sargassum fuel at least", "cost; beach-cast Sargassum adds", "USD 0.1 bn/yr when forced."], size=7)
-    return fig, "MX24_Figure_S7.tif"
+    return fig, "MX31_Figure_S7.tif"
 
 
 # ------------------------------------------------------------------------------------------------ S8 land biomass
@@ -267,12 +268,13 @@ def figS8(S):
                                 f"Agro-industrial residues {sum(lc['biomass_mt'][t[0]] for t in I.BIOMASS['tiers'][2:14]):.1f} Mt dry",
                                 f"HTL liquids {lc['liquids_twh']['htl_land']:.0f} TWh/yr",
                                 ], size=7)
-    return fig, "MX24_Figure_S8.tif"
+    return fig, "MX31_Figure_S8.tif"
 
 
 def graphical_abstract(S):
     """Graphical abstract, exactly 13 x 10 cm at 600 dpi (saved without a tight bounding box)."""
-    sc = S["scenarios"]; pet = S["petroleum"]; low = min(v["cost_bn"] for v in pet.values())
+    HC = json.loads((OUT / "MX31_Analysis.json").read_text())["h2_closure"]   # MX V2.7: hourly-firmed costs and final emissions
+    pet = S["petroleum"]; low = min(v["cost_bn"] for v in pet.values())
     fig = plt.figure(figsize=(13 / 2.54, 10 / 2.54)); ax = fig.add_axes([0.0, 0.20, 0.58, 0.70]); states = basemap(ax)
     fill_states(ax, states, SOLAR, fc="#FBE7A1", ec=EDGE, lw=0.3)
     fill_states(ax, states, CSP_STATES, fc="none", ec="#C77C02", lw=0, hatch="xxx")
@@ -285,20 +287,20 @@ def graphical_abstract(S):
     bx, by = zip(*BEACH_SARG_LINE); ax.plot(bx, by, color="#8B5A2B", lw=2.4, zorder=4)
     ax.plot(*LV, marker="*", ms=9, color="#6A3D9A", mec="white", mew=0.5)
     for x, y, _ in HUB_SITES: ax.plot(x, y, marker="h", ms=5, color="#D55E00", mec="black", mew=0.4, zorder=5)
-    fig.text(0.02, 0.97, "Paths to Mexican transport without petroleum, 2050", fontsize=10, fontweight="bold", va="top")
+    fig.text(0.02, 0.97, "Paths to Mexican transport without petroleum, at 2050 target costs", fontsize=8.5, fontweight="bold", va="top")
     lines = [f"Petroleum: USD {low:.0f}-{max(v['cost_bn'] for v in pet.values()):.0f} bn/yr", ""]
     for k, nm in (("CP", "Current policy"), ("REN", "Renewable only"), ("SDG", "Solar + domestic gas"), ("HTG", "HTGR + domestic gas"), ("FUSE", "Fusion, early"),
                   ("FUSM", "Fusion, mature")):
-        lines += [nm, f"  USD {sc[k]['integrated_cost_bn']:.1f} bn/yr, {sc[k]['transport_emissions_mt']:.0f} Mt CO$_2$e"]
+        lines += [nm, f"  USD {HC[k]['cost_closed_bn']:.1f} bn/yr, {HC[k]['emissions_by_lca_mt']['present'] + HC[k]['carbon_eol_co2_mt']:.0f} Mt CO$_2$e"]
     fig.text(0.60, 0.86, "\n".join(lines), fontsize=7, va="top", linespacing=1.3)
-    be = json.loads((OUT / "MX24_Analysis.json").read_text())["fusion_breakeven_lcoe"]
+    be = json.loads((OUT / "MX31_Analysis.json").read_text())["fusion_breakeven_lcoe"]
     fig.text(0.02, 0.165, "\n".join(["Solar heat and reactor heat (HTGR) tie on cost with domestic gas.",
                                      f"The renewable-only model uses no gas; with deep supply chains models emit "
-                                     f"{min(sc[k]['emissions_by_lca_mt']['deep']['total'] for k in ('CP','REN','SDG','HTG','FUSE','FUSM')):.0f}-"
-                                     f"{max(sc[k]['emissions_by_lca_mt']['deep']['total'] for k in ('CP','REN','SDG','HTG','FUSE','FUSM')):.0f} Mt.",
+                                     f"{min(HC[k]['emissions_by_lca_mt']['deep'] + HC[k]['carbon_eol_co2_mt'] for k in ('CP','REN','SDG','HTG','FUSE','FUSM')):.0f}-"
+                                     f"{max(HC[k]['emissions_by_lca_mt']['deep'] + HC[k]['carbon_eol_co2_mt'] for k in ('CP','REN','SDG','HTG','FUSE','FUSM')):.0f} Mt.",
                                      f"Fusion is chosen only below about USD {max(be.values())}/MWh and cannot help before 2040."]),
              fontsize=7, va="top", linespacing=1.35)
-    return fig, "MX24_Graphical_Abstract.tif"
+    return fig, "MX31_Graphical_Abstract.tif"
 
 
 ALL = [fig7, figS6, figS7, figS8, graphical_abstract]

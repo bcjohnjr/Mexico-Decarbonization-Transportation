@@ -2,7 +2,7 @@
 
 Replaces the four-representative-day screen of V2.2. For each model the annual LP fixes solar, wind, offshore and firm
 capacity and the electricity uses. Every hour of 2010-2025 is then simulated:
-  1. solar and wind output = capacity x national hourly capacity factor (mx24_national_profiles.csv.gz);
+  1. solar and wind output = capacity x national hourly capacity factor (mx31_national_profiles.csv.gz);
   2. firm plants (Laguna Verde, HTGR, fusion, geothermal) run flat;
   3. fixed demand = end-use electricity with a managed-charging daily shape and seasonal multipliers [A];
   4. flexible demand (electrolysers and electric process heat, = generation - end use) must be met every week but can follow
@@ -17,12 +17,13 @@ replaces the LP's flat firming allowance (vre_firming x VRE + modelled storage),
 import json
 from pathlib import Path
 import numpy as np, pandas as pd
+from mx1_model import firming_allowance_bn   # MX V2.7
 
 HERE = Path(__file__).resolve().parent
 D = dict(cf_flex=0.60, hydro_gw=12.6, hydro_min_frac=0.15, carry_months=1,
          batt_usd_kwh=110.0, batt_usd_kw=120.0, batt_life=20, batt_fom=0.025, batt_rt=0.88, batt_hours=6.0,
          h2t_usd_kw=800.0, h2t_fom_kw=15.0, h2t_life=25, h2t_eff=0.55, h2_lhv_kwh_kg=33.33, wacc=0.07,
-         grid_overbuild=(1.0, 1.05, 1.10, 1.20), grid_batt_gwh=(0.0, 25.0, 50.0, 100.0, 200.0, 400.0, 800.0))
+         grid_overbuild=(1.0, 1.05, 1.10, 1.15, 1.20, 1.25, 1.30, 1.40, 1.50), grid_batt_gwh=(0.0, 25.0, 50.0, 100.0, 200.0, 400.0, 800.0))
 SEASON_OF_MONTH = {12: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1, 6: 2, 7: 2, 8: 2, 9: 3, 10: 3, 11: 3}
 
 
@@ -30,7 +31,7 @@ def crf(r, n): return r * (1 + r) ** n / ((1 + r) ** n - 1)
 
 
 def load_profiles():
-    p = pd.read_csv(HERE / "mx24_national_profiles.csv.gz"); t = pd.to_datetime(p.timestamp_utc, utc=True)
+    p = pd.read_csv(HERE / "mx31_national_profiles.csv.gz"); t = pd.to_datetime(p.timestamp_utc, utc=True)
     loc = t - pd.Timedelta(hours=6)                      # central Mexico local standard time
     return p, t, loc
 
@@ -83,16 +84,29 @@ def hydro_dispatch(net1, months, budget_gw, cap, hmin_frac, carry):
     return h
 
 
-def battery(net2, e_gwh, p_gw, rt):
-    """Chronological greedy battery; returns residual (positive surplus, negative unserved)."""
+def battery(net2, e_gwh, p_gw, rt, ends=None):
+    """Chronological greedy battery; returns residual (positive surplus, negative unserved) and discharge.
+    MX V2.8: cyclic. The first pass starts half full; the record is then replayed from the final state of charge until it meets the
+    first pass again, after which both are the same, so the battery ends the 16 years as full as it began."""
     if e_gwh <= 0: return net2.copy(), 0.0
-    eta = rt ** 0.5; soc = 0.5 * e_gwh; out = np.empty_like(net2); thr = 0.0
-    for i, v in enumerate(net2.tolist()):
+    eta = rt ** 0.5; x = net2.tolist(); out = [0.0] * len(x); path = [0.0] * len(x); soc = 0.5 * e_gwh
+    for i, v in enumerate(x):
         if v > 0:
             c = min(v, p_gw, (e_gwh - soc) / eta); soc += c * eta; out[i] = v - c
         else:
-            dsc = min(-v, p_gw, soc * eta); soc -= dsc / eta; out[i] = v + dsc; thr += dsc
-    return out, thr
+            d = min(-v, p_gw, soc * eta); soc -= d / eta; out[i] = v + d
+        path[i] = soc
+    start = soc
+    for i, v in enumerate(x):
+        if v > 0:
+            c = min(v, p_gw, (e_gwh - soc) / eta); soc += c * eta; out[i] = v - c
+        else:
+            d = min(-v, p_gw, soc * eta); soc -= d / eta; out[i] = v + d
+        if abs(soc - path[i]) < 1e-12: break                       # rejoined the first pass: the rest is unchanged
+        path[i] = soc
+    if ends is not None: ends.update(start_gwh=start, end_gwh=path[-1], rejoined_hour=i)
+    out = np.array(out); res = out - net2
+    return out, float(np.clip(res, 0, None).sum())
 
 
 def simulate(r, E, SH, prof, loc, pv_scale=1.0, wind_scale=1.0, cf_flex=None, P=D):
@@ -165,8 +179,7 @@ def run_all(res, base, names, SH, cf_flex=None, P=D):
     prof, t, loc = load_profiles(); E = base["ELEC"]; out = {}; grids = {}
     for k in names:
         r = res[k]; best, g, fuel = firming(r, E, SH, prof, loc, cf_flex, P)
-        vre_twh = r["el_supply_twh"]["solar"] + r["el_supply_twh"]["onshore_wind"] + r["el_supply_twh"]["offshore_wind"]
-        allowance = (E["vre_firming"] * vre_twh + E["storage_firm"] * r["storage_firm_twh"]) / 1e3
+        allowance = firming_allowance_bn(E, r)
         out[k] = dict(best, h2_fuel_usd_mwh=fuel, lp_firming_allowance_bn=allowance, adder_bn=best["firming_cost_bn"] - allowance,
                       cost_with_dispatch_bn=r["integrated_cost_bn"] - allowance + best["firming_cost_bn"],
                       drought=drought(prof, loc, r["gw"]))
@@ -185,8 +198,7 @@ def sensitivity(res, base, names, SH, P=D):
         PP = dict(P, **mod)
         for k in names:
             r = res[k]; best, g, fuel = firming(r, E, SH, prof, loc, cfx, PP)
-            vre_twh = r["el_supply_twh"]["solar"] + r["el_supply_twh"]["onshore_wind"] + r["el_supply_twh"]["offshore_wind"]
-            allowance = (E["vre_firming"] * vre_twh + E["storage_firm"] * r["storage_firm_twh"]) / 1e3
+            allowance = firming_allowance_bn(E, r)
             rows.append(dict(case=label, scenario=k, firming_cost_bn=best["firming_cost_bn"], adder_bn=best["firming_cost_bn"] - allowance,
                              cost_with_dispatch_bn=r["integrated_cost_bn"] - allowance + best["firming_cost_bn"],
                              batt_gwh=best["batt_gwh"], backup_gw=best["backup_gw"], backup_twh_yr=best["backup_twh_yr"],

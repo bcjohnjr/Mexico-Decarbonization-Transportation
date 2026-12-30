@@ -1,8 +1,8 @@
 """MX V2.2 charts for the three-model comparison (current policy, solar + domestic gas, fusion early/mature).
 
-    python mx2_figures.py   -> MX24_Figure_1-4.tif (main; Figs. 5-7 from mx2_fig_sweet.py), MX24_Figure_S10-S13.tif, MX24_Figure_S10.tif ... MX24_Figure_S12.tif (SI)
+    python mx2_figures.py   -> MX31_Figure_1-4.tif (main; Figs. 5-7 from mx2_fig_sweet.py), MX31_Figure_S10-S13.tif, MX31_Figure_S10.tif ... MX31_Figure_S12.tif (SI)
 
-Every plotted value is read from MX24_Scenarios.json, MX24_Analysis.json and the CSV outputs; no result is typed here.
+Every plotted value is read from MX31_Scenarios.json, MX31_Analysis.json and the CSV outputs; no result is typed here.
 Labels sit beside marks, never on top of them.
 """
 from __future__ import annotations
@@ -29,19 +29,19 @@ HEAT = [("csp_high", "Solar heat, >800 °C", "#F0B400", "//"), ("csp_mid", "Sola
 
 
 # ------------------------------------------------------------------------------------------- Figure 1: cost and emissions
-def fig1(S, A, rd):
-    sc = S["scenarios"]; pet = S["petroleum"]; pk = sorted(pet, key=lambda k: pet[k]["cost_bn"])
+def fig1(S, A, rd):   # MX V2.7: costs after hourly firming with cyclic hydrogen storage, and final emissions
+    HC = A["h2_closure"]; pet = S["petroleum"]; pk = sorted(pet, key=lambda k: pet[k]["cost_bn"])
     labels = [PETRO_LABEL[k] for k in pk] + [ML[k] for k in MODELS]
-    cost = [pet[k]["cost_bn"] for k in pk] + [sc[k]["integrated_cost_bn"] for k in MODELS]
-    em = [pet[k]["emissions_mt"] for k in pk] + [sc[k]["transport_emissions_mt"] for k in MODELS]
+    cost = [pet[k]["cost_bn"] for k in pk] + [HC[k]["cost_closed_bn"] for k in MODELS]
+    em = [pet[k]["emissions_mt"] for k in pk] + [HC[k]["emissions_by_lca_mt"]["present"] + HC[k]["carbon_eol_co2_mt"] for k in MODELS]   # MX V3.1: sold carbon oxidizes
     cols = [OKABE["grey"]] * len(pk) + [MC[k] for k in MODELS]; hat = ["//"] * len(pk) + [MH[k] for k in MODELS]
     y = np.arange(len(labels))[::-1]
     fig, axs = plt.subplots(1, 2, figsize=(6.9, 3.4), sharey=True, gridspec_kw=dict(wspace=0.08))
     low = min(pet[k]["cost_bn"] for k in pk)
-    n_below = sum(sc[k]["integrated_cost_bn"] < low for k in MODELS)
-    red = [1 - sc[k]["transport_emissions_mt"] / pet["nov2026"]["emissions_mt"] for k in MODELS]
+    n_below = sum(HC[k]["cost_closed_bn"] < low for k in MODELS)
+    red = [1 - (HC[k]["emissions_by_lca_mt"]["present"] + HC[k]["carbon_eol_co2_mt"]) / pet["nov2026"]["emissions_mt"] for k in MODELS]
     titles = (f"{n_below} of {len(MODELS)} models cost less than the cheapest petroleum case" if n_below < len(MODELS)
-              else "Every model costs less than petroleum", f"Emissions fall {100 * min(red):.0f}-{100 * max(red):.0f}%")
+              else "At target costs, all beat petroleum", f"Emissions fall {100 * min(red):.0f}-{100 * max(red):.0f}%")
     for ax, v, xl, t in ((axs[0], cost, "Annual 2050 cost (USD billion/yr)", titles[0]),
                          (axs[1], em, "Partial transport emissions (Mt CO$_2$e/yr)", titles[1])):
         ax.barh(y, v, color=cols, hatch=hat, edgecolor="white", linewidth=0.4)
@@ -50,7 +50,7 @@ def fig1(S, A, rd):
     axs[0].axvline(low, color="#6B6B6B", lw=0.8, ls="--")
     axs[0].set_yticks(y); axs[0].set_yticklabels(labels)
     letter(axs[0], "a", dx=-0.02); letter(axs[1], "b")
-    return fig, "MX24_Figure_1.tif"
+    return fig, "MX31_Figure_1.tif"
 
 
 # ------------------------------------------------------------------------------------------- Figure 2: supply
@@ -88,12 +88,12 @@ def fig2(S, A, rd):
         a.set_title(t, fontsize=8); a.set_yticks(y); a.set_yticklabels([SH[k] for k in MODELS] if i == 0 else [])
         a.margins(x=0.15, y=0.12)
         if i == 0: letter(a, "c", dx=-0.3)
-    return fig, "MX24_Figure_3.tif"
+    return fig, "MX31_Figure_3.tif"
 
 
 # ------------------------------------------------------------------------------------------- Figure 3: fusion
 def fig3(S, A, rd):
-    rows = rd("mx24_fusion_sweep.csv"); be = A["fusion_breakeven_lcoe"]
+    rows = rd("mx31_fusion_sweep.csv"); be = A["fusion_breakeven_lcoe"]
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.1), gridspec_kw=dict(wspace=0.32))
     import mx1_inputs as I
     for ax in axs:
@@ -109,12 +109,12 @@ def fig3(S, A, rd):
     axs[1].set_title("Shaded: mature (green) and early-plant (purple) ranges", fontsize=8.5)
     axs[1].legend(loc="upper right")
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_S13.tif"
+    return fig, "MX31_Figure_S13.tif"
 
 
 # ------------------------------------------------------------------------------------------- Figure 4: uncertainty
 def fig4(S, A, rd):
-    d = rd("mx24_joint_draws.csv"); rng = np.random.default_rng(3)
+    d = rd("mx31_joint_draws.csv"); rng = np.random.default_rng(3)
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.2), gridspec_kw=dict(wspace=0.32, width_ratios=[1.15, 1]))
     for i, k in enumerate(MODELS):
         v = np.array([float(r[f"{k}_saving_bn"]) for r in d])
@@ -137,12 +137,12 @@ def fig4(S, A, rd):
     axs[1].set_ylabel("Cost difference in the same draw\n(USD billion/yr)")
     axs[1].set_title("Solar heat and reactor heat tie (last column)", fontsize=8.5)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_4.tif"
+    return fig, "MX31_Figure_4.tif"
 
 
 # ------------------------------------------------------------------------------------------- Figure 5: 2035 and transition
 def fig5(S, A, rd):
-    N = A["ndc_2035"]; tr = rd("mx24_transition.csv")
+    N = A["ndc_2035"]; tr = rd("mx31_transition.csv")
     fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.2), gridspec_kw=dict(wspace=0.38, width_ratios=[1, 1.2]))
     ax = axs[0]; keys = ["2023", "2035 no change"] + [f"2035 linear, {k}" for k in ("CP", "SDG")]
     vals = [N["e2023_mt"], N["bau_2035_mt"], N["models"]["CP"]["linear_2035_mt"], N["models"]["SDG"]["linear_2035_mt"]]
@@ -165,12 +165,12 @@ def fig5(S, A, rd):
     ax.set_title("No HTGR before 2035 (dashed), no fusion before 2040 (dotted)", fontsize=8.5)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), ncol=2, handlelength=2.0)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_S16.tif"
+    return fig, "MX31_Figure_S16.tif"
 
 
 # ------------------------------------------------------------------------------------------- Figure 6: robustness
 def fig6(S, A, rd):
-    rows = rd("mx24_sensitivity.csv"); cases = list(dict.fromkeys(r["case"] for r in rows))
+    rows = rd("mx31_sensitivity.csv"); cases = list(dict.fromkeys(r["case"] for r in rows))
     fig, ax = plt.subplots(figsize=(6.8, 1.3 + 0.21 * len(cases))); y = np.arange(len(cases))[::-1]
     for k in MODELS:
         xs, ys = [], []
@@ -184,7 +184,7 @@ def fig6(S, A, rd):
     sd = {r["case"]: float(r["cost_bn"]) for r in rows if r["scenario"] == "SDG"}
     ax.set_title("SDG and HTG are the cheapest models in every case", fontsize=8.5)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.06 - 0.6 / len(cases)), ncol=2); ax.margins(x=0.05, y=0.02)
-    return fig, "MX24_Figure_S12.tif"
+    return fig, "MX31_Figure_S12.tif"
 
 
 # ------------------------------------------------------------------------------------------- SI figures
@@ -199,7 +199,7 @@ def figS10(S, A, rd):
     ax.set_yticks(y); ax.set_yticklabels([ML[k] for k in MODELS]); ax.set_xlabel("Renewable liquid fuel (TWh/yr)")
     ax.set_title("Liquids are the same in every model: hydrothermal oil from residues, bamboo and hemp", fontsize=8.5)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.3), ncol=3, handlelength=1.2); ax.margins(x=0.03)
-    return fig, "MX24_Figure_S10.tif"
+    return fig, "MX31_Figure_S10.tif"
 
 
 def figS11(S, A, rd):
@@ -212,7 +212,7 @@ def figS11(S, A, rd):
     ax.set_ylim(0, max(max(h["storage_need_by_season"]) for h in H) * 1.15)
     ax.set_title("Representative-day storage need (annual LP buys little storage)", fontsize=8.5)
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), handlelength=1.4)
-    return fig, "MX24_Figure_S11.tif"
+    return fig, "MX31_Figure_S11.tif"
 
 
 ALL = [fig1, fig2, fig3, fig4, fig5, fig6, figS10, figS11]

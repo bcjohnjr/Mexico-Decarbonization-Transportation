@@ -1,6 +1,6 @@
-"""MX V2.2 charts from the model outputs (MX24_Scenarios.json, MX24_Analysis.json and CSVs).
+"""MX V2.2 charts from the model outputs (MX31_Scenarios.json, MX31_Analysis.json and CSVs).
 
-    python mx1_figures.py      -> MX24_Figure_1.tif ... MX24_Figure_6.tif, MX24_Figure_S3.tif ... (600 dpi, LZW)
+    python mx1_figures.py      -> MX31_Figure_1.tif ... MX31_Figure_6.tif, MX31_Figure_S3.tif ... (600 dpi, LZW)
 
 Plain matplotlib; no numbers are typed in here: every plotted value is read from the model outputs.
 """
@@ -34,7 +34,7 @@ SRC_LABEL = {"solar": "Solar PV", "onshore_wind": "Onshore wind", "offshore_wind
 
 
 def load():
-    S = json.loads((OUT / "MX24_Scenarios.json").read_text()); A = json.loads((OUT / "MX24_Analysis.json").read_text())
+    S = json.loads((OUT / "MX31_Scenarios.json").read_text()); A = json.loads((OUT / "MX31_Analysis.json").read_text())
     rd = lambda f: list(csv.DictReader(open(OUT / f)))
     return S, A, rd
 
@@ -79,7 +79,7 @@ def fig1(S, A, rd):
     axs[0].set_yticks(y); axs[0].set_yticklabels(labels)
     letter(axs[0], "a", dx=-0.02); letter(axs[1], "b")
     for ax in axs: ax.margins(x=0.04)
-    return fig, "MX24_Figure_1.tif"
+    return fig, "MX31_Figure_1.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 2
@@ -110,7 +110,7 @@ def fig2(S, A, rd):
         a.set_yticklabels([k for k in SC_ORDER] if i == 0 else [])
         a.margins(x=0.08, y=0.08); a.set_xlim(left=0)
         if i == 0: letter(a, "b", dx=-0.25)
-    return fig, "MX24_Figure_2.tif"
+    return fig, "MX31_Figure_2.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 3
@@ -144,7 +144,7 @@ def fig3(S, A, rd):
     axs[0].set_yticks(y); axs[0].set_yticklabels([SC_LABEL[k] for k in SC_ORDER])
     for ax in axs: ax.margins(x=0.03)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_3.tif"
+    return fig, "MX31_Figure_3.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 4
@@ -165,12 +165,12 @@ def fig4(S, A, rd):
     ax.set_xlabel("Years of 2050 reactor fuel from Mexican uranium (log scale)")
     ax.set_title("Domestic uranium fuels Laguna Verde for about two decades, not a nuclear-led fleet")
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.22), ncol=1, handletextpad=0.3); ax.margins(y=0.12)
-    return fig, "MX24_Figure_4.tif"
+    return fig, "MX31_Figure_4.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 5
 def fig5(S, A, rd):
-    rows = rd("mx24_fusion_sweep.csv")
+    rows = rd("mx31_fusion_sweep.csv")
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(wspace=0.32))
     cols = {"LC": OKABE["blue"], "NNN": OKABE["green"], "RE100": OKABE["orange"]}
     mk = {"LC": "o", "NNN": "s", "RE100": "^"}
@@ -189,12 +189,12 @@ def fig5(S, A, rd):
     axs[1].set_ylabel("Fusion capacity selected (GW)"); axs[1].set_title("and is otherwise not built")
     axs[1].legend(loc="upper right")
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_5.tif"
+    return fig, "MX31_Figure_5.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 6
 def fig6(S, A, rd):
-    d = rd("mx24_joint_draws.csv"); tr = rd("mx24_transition.csv")
+    d = rd("mx31_joint_draws.csv"); tr = rd("mx31_transition.csv")
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.1), gridspec_kw=dict(wspace=0.3, width_ratios=[1.1, 1]))
     ks = ["LC", "NNN", "RE100", "NUC50"]; cols = [OKABE["blue"], OKABE["green"], OKABE["orange"], OKABE["purple"]]
     rng = np.random.default_rng(3)
@@ -218,12 +218,12 @@ def fig6(S, A, rd):
     yrs = [t["sustained_saving_from"] for t in A["transition_summary"] if t["petroleum_case"] == "0.7x"]
     axs[1].set_title(f"At 0.7x petroleum price, savings start {min(yrs)}-{max(yrs)}"); axs[1].legend(loc="upper left", bbox_to_anchor=(0.0, -0.22), ncol=1)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_6.tif"
+    return fig, "MX31_Figure_6.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Supplementary charts
 def figS3(S, A, rd):
-    rows = rd("mx24_sensitivity.csv"); cases = list(dict.fromkeys(r["case"] for r in rows))
+    rows = rd("mx31_sensitivity.csv"); cases = list(dict.fromkeys(r["case"] for r in rows))
     ks = ["LC", "NNN", "RE100", "NUC50"]; cols = [OKABE["blue"], OKABE["green"], OKABE["orange"], OKABE["purple"]]
     mk = ["o", "s", "^", "D"]
     fig, ax = plt.subplots(figsize=(6.4, 1.2 + 0.2 * len(cases))); y = np.arange(len(cases))[::-1]
@@ -233,7 +233,7 @@ def figS3(S, A, rd):
     ax.set_yticks(y); ax.set_yticklabels(cases); ax.set_xlabel("Annual 2050 cost (USD billion/yr)")
     ax.set_title("LC is cheapest in every case; NUC50 matches NNN only at low reactor or LWR cost")
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.15), ncol=2); ax.margins(x=0.05, y=0.05)
-    return fig, "MX24_Figure_S3.tif"
+    return fig, "MX31_Figure_S3.tif"
 
 
 def figS4(S, A, rd):
@@ -253,7 +253,7 @@ def figS4(S, A, rd):
     axs[0].set_yticks(y); axs[0].set_yticklabels([SC_LABEL[k] for k in SC_ORDER])
     for ax in axs: ax.margins(x=0.04)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_S4.tif"
+    return fig, "MX31_Figure_S4.tif"
 
 
 def figS5(S, A, rd):
@@ -264,7 +264,7 @@ def figS5(S, A, rd):
     ax.barh(np.arange(3)[::-1], vals, color=[OKABE["green"], OKABE["sky"], OKABE["grey"]])
     ax.set_yticks(np.arange(3)[::-1]); ax.set_yticklabels(labs); ax.set_xlabel("Abatement (Mt CO$_2$e/yr)")
     ax.set_title("Agricultural methane programme"); ax.margins(x=0.05)
-    return fig, "MX24_Figure_S5.tif"
+    return fig, "MX31_Figure_S5.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure 8 (MX V1.1)
@@ -308,7 +308,7 @@ def fig8(S, A, rd):
     ax.legend(handles=[Patch(facecolor=c, hatch=hh, edgecolor="white", label=l) for l, c, hh in GRP.values()],
               loc="upper left", bbox_to_anchor=(-0.25, -0.19), ncol=2, handletextpad=0.4, columnspacing=1.0)
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_8.tif"
+    return fig, "MX31_Figure_8.tif"
 
 
 # ---------------------------------------------------------------------------------------------- Figure S9 (MX V2.2)
@@ -336,7 +336,7 @@ def figS9(S, A, rd):
     ax.set_ylim(0, max(max(h["storage_need_by_season"]) for h in H) * 1.25)
     ax.set_title("Representative-day storage need\n(annual LP selects little or none)")
     letter(axs[0], "a"); letter(axs[1], "b")
-    return fig, "MX24_Figure_S9.tif"
+    return fig, "MX31_Figure_S9.tif"
 
 
 ALL = [fig1, fig2, fig3, fig4, fig5, fig6, fig8, figS3, figS4, figS5, figS9]

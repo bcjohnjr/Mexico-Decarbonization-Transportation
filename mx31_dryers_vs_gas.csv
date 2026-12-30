@@ -1,0 +1,9 @@
+product,unit,heat_mwh,gas_mwh,gas_co2_t,gas_cost_usd,cascade_cost_usd,electricity_mwh
+"Dried chiles (guajillo, ancho, pasilla, chipotle)",t dry,3.0,3.75,0.9450000000000001,112.5,30.0,0.0
+Coffee (cherry to dry parchment),t cherry,0.2,0.25,0.063,7.5,2.0,0.0
+Cacao beans,t dry,1.2,1.4999999999999998,0.37799999999999995,44.99999999999999,12.0,0.0
+Vanilla curing (Papantla),t green,1.0,1.25,0.315,37.5,10.0,0.0
+"Jamaica, oregano, sesame, dried mango",t dry,2.0,2.5,0.63,75.0,20.0,0.0
+"Grain and bean drying (maize, sorghum, wheat, frijol)",t,0.08,0.09999999999999999,0.025199999999999997,2.9999999999999996,0.8,0.0
+Asparagopsis (warm-air drying below 40 C),t dry,5.5,6.875,1.7325,206.25,55.0,0.0
+Asparagopsis (electric freeze drying),t dry,0.0,0.0,0.0,0.0,450.0,7.5

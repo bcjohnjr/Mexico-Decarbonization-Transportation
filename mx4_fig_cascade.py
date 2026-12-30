@@ -1,8 +1,8 @@
 """MX V2.4 figures: waste-heat cascade, cattle methane, tank heat by site and hydrogen storage.
 
-    python mx4_fig_cascade.py -> MX24_Figure_6.tif (main), MX24_Figure_S20.tif (hydrogen store), MX24_Figure_S21.tif (tank heat)
+    python mx4_fig_cascade.py -> MX31_Figure_6.tif (main), MX31_Figure_S20.tif (hydrogen store), MX31_Figure_S21.tif (tank heat)
 
-Every plotted value is read from MX24_Analysis.json, mx24_site_heating.csv and mx24_h2_inventory_daily.csv.
+Every plotted value is read from MX31_Analysis.json, mx31_site_heating.csv and mx31_h2_inventory_daily.csv.
 No text sits on bars or lines; legends go below the axes.
 """
 from __future__ import annotations
@@ -18,7 +18,8 @@ from mx2_figures import MODELS, MC, MH, SH
 SRC = [("electrolysers", "Electrolysers", OKABE["sky"], ""), ("steam_electrolysis", "Steam electrolysis", OKABE["blue"], ""),
        ("pyrolysis", "Pyrolysis plants", OKABE["grey"], "//"), ("htl_plants", "HTL plants", OKABE["green"], ""),
        ("htgr_hubs", "HTGR hubs", OKABE["vermilion"], "\\\\"), ("condensers", "Steam condensers (33 C)", OKABE["purple"], "..")]
-USE = [("asp_drying", "asparagopsis_drying", "Asparagopsis drying", OKABE["green"], ""),
+USE = [("evap", "nutrient_evaporation", "Nutrient evaporators", OKABE["yellow"], "xx"),
+       ("asp_drying", "asparagopsis_drying", "Asparagopsis drying", OKABE["green"], ""),
        ("crops", "dry_", "Crop dryers", OKABE["orange"], "//"), ("shrimp", "shrimp", "Shrimp tanks", OKABE["vermilion"], ""),
        ("fish", "fish", "Fish tanks", OKABE["blue"], "\\\\"), ("asp_tanks", "asparagopsis_tanks", "Asparagopsis tanks", OKABE["sky"], "..")]
 HERDS = [("feedlot", "Feedlot"), ("dairy", "Dairy"), ("grazing", "Grazing")]
@@ -74,29 +75,29 @@ def fig6(A):
     ax.set_xticks(x); ax.set_xticklabels([l for _, l in HERDS]); ax.set_ylabel("Enteric methane avoided (Mt CO$_2$e/yr)")
     ax.set_title("Asparagopsis in cattle feed (not counted\nin transport emissions)", fontsize=8)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.14), ncol=1, fontsize=6.5); letter(ax, "d")
-    return fig, "MX24_Figure_6.tif"
+    return fig, "MX31_Figure_6.tif"
 
 
 def figS20(A):
-    inv = pd.read_csv(OUT / "mx24_h2_inventory_daily.csv"); HC = A["h2_closure"]
+    inv = pd.read_csv(OUT / "mx31_h2_inventory_daily.csv"); HC = A["h2_closure"]
     days = pd.date_range("2010-01-01", periods=len(inv), freq="D")
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.4), gridspec_kw=dict(wspace=0.4, width_ratios=[1.4, 1.2]))
     ax = axs[0]
     for k in ("REN", "SDG", "HTG"):
         ax.plot(days, inv[k] / 1e3, color=MC[k], lw=0.8, label=SH[k])
     ax.set_ylabel("Hydrogen in caverns (kt)"); ax.set_xlabel("Weather year")
-    ax.set_title("Cavern inventory, refilled at the past year's draw", fontsize=8)
+    ax.set_title("Cavern inventory: constant refill, full cycle in 16 years", fontsize=8)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.18), ncol=3, fontsize=6.5); letter(ax, "a")
     ax = axs[1]; x = np.arange(len(MODELS))
     ax.bar(x, [HC[k]["storage_tonnes"] / 1e3 for k in MODELS], color=[MC[k] for k in MODELS], hatch=[MH[k] for k in MODELS],
            edgecolor="white")
     ax.set_xticks(x); ax.set_xticklabels([SH[k] for k in MODELS], fontsize=6.5, rotation=30, ha="right"); ax.set_ylabel("Working capacity (kt H$_2$)")
     ax.set_title("Cavern size for 16 years", fontsize=8); letter(ax, "b")
-    return fig, "MX24_Figure_S20.tif"
+    return fig, "MX31_Figure_S20.tif"
 
 
 def figS21():
-    s = pd.read_csv(OUT / "mx24_site_heating.csv")
+    s = pd.read_csv(OUT / "mx31_site_heating.csv")
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.4), gridspec_kw=dict(wspace=0.55))
     y = np.arange(len(s))[::-1]
     ax = axs[0]
@@ -109,11 +110,11 @@ def figS21():
     ax.barh(y, 100 * s.asp_hot_days_share, 0.6, color=OKABE["sky"], edgecolor="white")
     ax.set_yticks(y); ax.set_yticklabels(s.site, fontsize=6.5); ax.set_xlabel("Days above 26 C, 2010-2025 (%)")
     ax.set_title("Asparagopsis overheats on the coasts", fontsize=8); letter(ax, "b", dx=-0.3)
-    return fig, "MX24_Figure_S21.tif"
+    return fig, "MX31_Figure_S21.tif"
 
 
 def main():
-    style(); A = json.loads((OUT / "MX24_Analysis.json").read_text())
+    style(); A = json.loads((OUT / "MX31_Analysis.json").read_text())
     for fig, name in (fig6(A), figS20(A), figS21()):
         save(fig, name); plt.close(fig)
 

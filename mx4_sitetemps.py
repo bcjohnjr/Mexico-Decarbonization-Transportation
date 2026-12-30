@@ -1,6 +1,6 @@
 """MX V2.4: heat that covered aquaculture and Asparagopsis tanks need at the eight cascade sites, from 2010-2025 ERA5 weather.
 
-Reads the user's weather archive (not redistributed) and writes mx24_site_heating.csv, which ships with the repository.
+Reads the user's weather archive (not redistributed) and writes mx31_site_heating.csv, which ships with the repository.
 Daily energy balance of a greenhouse-covered tank, per m2 of water surface:
     heat need = max(0, U * (T_set - T_air,day) - tau_alpha * GHI_day)
 U lumps convection, radiation and evaporation under a cover; tau_alpha is the share of sunlight the water keeps.
@@ -45,7 +45,7 @@ def main(W):
         row["asp_hot_days_share"] = float((day["temperature_2m"] > ASP_MAX).mean())
         rows.append(row)
     out = pd.DataFrame(rows)
-    out.to_csv(HERE / "mx24_site_heating.csv", index=False, float_format="%.4f")
+    out.to_csv(HERE / "mx31_site_heating.csv", index=False, float_format="%.4f")
     print(out.to_string())
     return out
 

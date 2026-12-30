@@ -1,0 +1,192 @@
+{
+ "version": "MX V3.1",
+ "water": [
+  {
+   "model": "CP",
+   "electricity_usd_mwh": 65.56211840855424,
+   "ro_usd_m3": 1.0446981683610606,
+   "med_solar_heat_usd_m3": 3.2459052960213857,
+   "med_solar_heat_low_usd_m3": 2.5519052960213857,
+   "med_htgr_reject_usd_m3": 1.7099066181278255,
+   "ro_kwh_e_m3": 4.8
+  },
+  {
+   "model": "REN",
+   "electricity_usd_mwh": 65.56211840855424,
+   "ro_usd_m3": 1.0446981683610606,
+   "med_solar_heat_usd_m3": 3.2459052960213857,
+   "med_solar_heat_low_usd_m3": 2.5519052960213857,
+   "med_htgr_reject_usd_m3": 1.7099066181278255,
+   "ro_kwh_e_m3": 4.8
+  },
+  {
+   "model": "SDG",
+   "electricity_usd_mwh": 65.56211840855424,
+   "ro_usd_m3": 1.0446981683610606,
+   "med_solar_heat_usd_m3": 3.2459052960213857,
+   "med_solar_heat_low_usd_m3": 2.5519052960213857,
+   "med_htgr_reject_usd_m3": 1.7099066181278255,
+   "ro_kwh_e_m3": 4.8
+  },
+  {
+   "model": "HTG",
+   "electricity_usd_mwh": 65.56211840855424,
+   "ro_usd_m3": 1.0446981683610606,
+   "med_solar_heat_usd_m3": 3.2459052960213857,
+   "med_solar_heat_low_usd_m3": 2.5519052960213857,
+   "med_htgr_reject_usd_m3": 1.7099066181278255,
+   "ro_kwh_e_m3": 4.8
+  },
+  {
+   "model": "FUSE",
+   "electricity_usd_mwh": 71.558121171298,
+   "ro_usd_m3": 1.0734789816222305,
+   "med_solar_heat_usd_m3": 3.260895302928245,
+   "med_solar_heat_low_usd_m3": 2.566895302928245,
+   "med_htgr_reject_usd_m3": 1.7748313360428147,
+   "ro_kwh_e_m3": 4.8
+  },
+  {
+   "model": "FUSM",
+   "electricity_usd_mwh": 69.49728810055564,
+   "ro_usd_m3": 1.0635869828826672,
+   "med_solar_heat_usd_m3": 3.255743220251389,
+   "med_solar_heat_low_usd_m3": 2.561743220251389,
+   "med_htgr_reject_usd_m3": 1.7525166355528166,
+   "ro_kwh_e_m3": 4.8
+  }
+ ],
+ "crops": [
+  {
+   "crop": "Berries (macrotunnel, drip)",
+   "revenue_usd_ha": 60000.0,
+   "non_water_cost_usd_ha": 40000.0,
+   "water_m3_ha": 6500.0,
+   "affordable_water_usd_m3": 3.076923076923077,
+   "ro_water_bill_usd_ha": 6790.538094346894,
+   "viable_with_ro": 1.0
+  },
+  {
+   "crop": "Fresh tomato (shade house, drip)",
+   "revenue_usd_ha": 30000.0,
+   "non_water_cost_usd_ha": 20000.0,
+   "water_m3_ha": 7000.0,
+   "affordable_water_usd_m3": 1.4285714285714286,
+   "ro_water_bill_usd_ha": 7312.887178527424,
+   "viable_with_ro": 1.0
+  },
+  {
+   "crop": "Asparagus (drip)",
+   "revenue_usd_ha": 15000.0,
+   "non_water_cost_usd_ha": 8000.0,
+   "water_m3_ha": 9000.0,
+   "affordable_water_usd_m3": 0.7777777777777778,
+   "ro_water_bill_usd_ha": 9402.283515249545,
+   "viable_with_ro": 0.0
+  },
+  {
+   "crop": "Wheat (irrigated)",
+   "revenue_usd_ha": 1800.0,
+   "non_water_cost_usd_ha": 1200.0,
+   "water_m3_ha": 6500.0,
+   "affordable_water_usd_m3": 0.09230769230769231,
+   "ro_water_bill_usd_ha": 6790.538094346894,
+   "viable_with_ro": 0.0
+  },
+  {
+   "crop": "Maize grain (irrigated)",
+   "revenue_usd_ha": 2200.0,
+   "non_water_cost_usd_ha": 1500.0,
+   "water_m3_ha": 8000.0,
+   "affordable_water_usd_m3": 0.0875,
+   "ro_water_bill_usd_ha": 8357.585346888485,
+   "viable_with_ro": 0.0
+  },
+  {
+   "crop": "Bamboo or energy grass for HTL",
+   "revenue_usd_ha": 900.0,
+   "non_water_cost_usd_ha": 500.0,
+   "water_m3_ha": 10000.0,
+   "affordable_water_usd_m3": 0.04,
+   "ro_water_bill_usd_ha": 10446.981683610606,
+   "viable_with_ro": 0.0
+  }
+ ],
+ "htgr_reject_twh": 19.022341353720083,
+ "htgr_med_m3_yr": 274097137.66167265,
+ "htgr_med_berry_kha": 42.1687904094881,
+ "soil": {
+  "CP": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 0.0,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 0.0,
+   "spread_cost_bn": 0.17588513105413103
+  },
+  "REN": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 0.0,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 0.0,
+   "spread_cost_bn": 0.17588513105413103
+  },
+  "SDG": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 4.6387298802652825,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 92.77459760530566,
+   "spread_cost_bn": 0.29185337806076306
+  },
+  "HTG": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 4.6387298802652825,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 92.77459760530566,
+   "spread_cost_bn": 0.29185337806076306
+  },
+  "FUSE": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 0.0,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 0.0,
+   "spread_cost_bn": 0.17588513105413103
+  },
+  "FUSM": {
+   "htl_char_mt": 7.035405242165241,
+   "pyro_carbon_mt": 0.0,
+   "char_p_kt": 30.72919556505222,
+   "char_k_kt": 22.98483770180436,
+   "char_n_kt": 34.284013105413095,
+   "char_nutrient_replacement_bn": 0.09646719284425447,
+   "char_area_kha": 234.5135080721747,
+   "carbon_area_kha": 0.0,
+   "spread_cost_bn": 0.17588513105413103
+  }
+ },
+ "block": {
+  "ha": 100000.0,
+  "berries_water_km3": 0.65,
+  "berries_ro_twh": 3.12,
+  "berries_water_bn": 0.6790538094346894
+ }
+}

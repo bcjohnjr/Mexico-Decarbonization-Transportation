@@ -1,7 +1,7 @@
 """Mexico transport-energy system MX V2.2: annual least-cost linear programme for 2050 (HiGHS via SciPy) plus
 accounting modules.  Screening model, not a forecast.  Flat layout: results are written next to the scripts.
 
-    python mx1_model.py        -> MX24_Scenarios.json, mx24_scenarios.csv
+    python mx1_model.py        -> MX31_Scenarios.json, mx31_scenarios.csv
 """
 from __future__ import annotations
 import copy, json, math, csv
@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linprog
 import mx1_inputs as I
+import mx5_nutrients as N5
 
 OUT = Path(__file__).resolve().parent
 crf = lambda r, n: r / (1 - (1 + r) ** -n)
@@ -40,6 +41,13 @@ def apply_progress(p, f):
 # ============================================================================================ costs of supply
 def pv_lcoe(E):  return (E["pv_capex_kw"] * crf(E["wacc"], E["life"]) + E["pv_fom_kw"]) / (8.76 * E["cf_pv"])
 def onw_lcoe(E): return (E["onw_capex_kw"] * crf(E["wacc"], E["life"]) + E["onw_fom_kw"]) / (8.76 * E["cf_onw"])
+
+
+def firming_allowance_bn(E, r):
+    """MX V2.7: the firming allowance the annual LP actually charges, which the hourly dispatch replaces: 1.25 x vre_firming on
+    solar, 1.0 x on onshore wind, 0.5 x on offshore wind (solve(): cost vector) plus modelled firm storage. USD bn/yr."""
+    s = r["el_supply_twh"]
+    return (E["vre_firming"] * (1.25 * s["solar"] + s["onshore_wind"] + 0.5 * s["offshore_wind"]) + E["storage_firm"] * r["storage_firm_twh"]) / 1e3
 
 
 def reactor_cost(case="central", n_units=I.GLOBAL_HTGR_UNITS_2050):
@@ -189,10 +197,15 @@ def solve(p, sc):
     c[ix["fus"]] = (sc.get("fusion_lcoe") or 999.0) / 1e3
     c[ix["hubs"]] = hb["cost_bn"]; c[ix["h_pyro"]] = pl + pg; c[ix["h_ely"]] = p["ELECTROLYSIS"]["capex_cost_kg"]
     c[ix["h_htse"]] = p["NUCLEAR_H2"]["htse"]["capex_cost_kg"]; c[ix["h_si"]] = p["NUCLEAR_H2"]["sulfur_iodine"]["capex_cost_kg"]
-    for j, (nm, cap, pr) in enumerate(p["BIOMASS"]["tiers"]): c[ix[f"b{j+1}"]] = pr / 1e3
+    NL = N5.lp_terms(p) if p.get("nutrient_loop", True) else None   # MX V2.5: regional nutrient loop (mx5_nutrients.py)
+    for j, (nm, cap, pr) in enumerate(p["BIOMASS"]["tiers"]):
+        c[ix[f"b{j+1}"]] = (pr - NL["old_tier_adder"][j] + NL["tier_adder"][j] if NL else pr) / 1e3
     fp = np.array([p["FERT_PRICE"][k] for k in "npk"]); NC = p["NPK_CROPS"]; ret = I.DEDICATED_NPK_RETURN   # MX V2.2 fertilizer
     fert_bam = float(np.dot(NC["bamboo"], fp)) * (1 - ret)
     fert_hemp = (HM["stalk_t_ha"] * float(np.dot(NC["hemp_stalk"], fp)) * (1 - ret) + HM["seed_t_ha"] * float(np.dot(NC["hemp_seed"], fp)))
+    if NL:   # MX V2.5: dedicated-crop N, P, K replaced or returned by the cheapest regional option; hemp seed nutrients still bought
+        fert_bam = NL["bamboo_adder"]
+        fert_hemp = HM["stalk_t_ha"] * NL["stalk_adder"] + HM["seed_t_ha"] * float(np.dot(NC["hemp_seed"], fp))
     c[ix["bamboo"]] = (bam_cost + fert_bam) / 1e3
     c[ix["hemp_mha"]] = (HM["cost_usd_ha"] - HM["seed_t_ha"] * (1 - HM["oil_frac"]) * HM["meal_value_usd_t"] + fert_hemp) / 1e3
     onsite = p["H2_DELIVERY"]["onsite"]
@@ -218,7 +231,8 @@ def solve(p, sc):
     for z in Z:
         lcoe = E["osw_fixed"] if z[1] == "fixed" else E["osw_floating"]; e = zec[z[0]]
         c[ix[f"osw_{z[0]}"]] = (lcoe + 0.5 * firm) / 1e3
-        c[ix[f"kh_{z[0]}"]] = (e["biomass_cost_t"] - e["fert_credit_t"] + S["htl_cost_t"] + onsite * S["htl_h2_kg_t"]) / 1e3
+        fc = NL["marine"][z[0]]["credit"] if NL else e["fert_credit_t"]   # MX V2.5: net of concentrating and hauling to farms
+        c[ix[f"kh_{z[0]}"]] = (e["biomass_cost_t"] - fc + S["htl_cost_t"] + onsite * S["htl_h2_kg_t"]) / 1e3
     for j, (nm, cap, val) in enumerate(p["CARBON"]): c[ix[f"c{j}"]] = -val / 1e3
     A, b, Aeq, beq = [], [], [], []
     def row(d):
@@ -232,7 +246,10 @@ def solve(p, sc):
             "h_si": p["NUCLEAR_H2"]["sulfur_iodine"]["kwh_e_kg"], "htl": R["htl"]["el_mwh_t"], "pbtl": R["pbtl"]["el_mwh_t"],
             "hefa": R["hefa"]["el_mwh_t"], "hemp_oil_fuel": R["hefa"]["el_mwh_t"], "e_heat": 1.0, "e_dry": 1.0, "cel": 0.25,
             "sarg": SG["el_mwh_t"], "heat_sold": hp_e, "asp_hp": 1.0 / AH["hp_cop"], "e_hi": 1.0, "sarg_beach": SG["el_mwh_t"]}
-    for z in Z: load[f"kh_{z[0]}"] = S["htl_el_mwh_t"] + zec[z[0]]["vessel_kwh_t"] / 1000
+    for z in Z: load[f"kh_{z[0]}"] = S["htl_el_mwh_t"] + zec[z[0]]["vessel_kwh_t"] / 1000 + (NL["marine"][z[0]]["el_mwh"] if NL else 0.0)
+    if NL:   # MX V2.5: evaporator electricity (vapour recompression; cascade heat that displaces it is credited afterwards)
+        for j in range(len(p["BIOMASS"]["tiers"])): load[f"b{j+1}"] = NL["tier_el"][j]
+        load["bamboo"] = NL["bamboo_el"]; load["hemp_mha"] = HM["stalk_t_ha"] * NL["stalk_el"]
     r_ = dict(load)
     for s_ in ["pv", "onw", "hydro", "geo", "geo_new", "lv", "lwr", "fus"] + osw: r_[s_] = r_.get(s_, 0) - 1
     r_["hubs"] = -hb["el_twh"]
@@ -264,7 +281,8 @@ def solve(p, sc):
     le({"fus_heat": 1.0, "fus": -F2["heat_max_frac"]}, 0.0)
     le({"cel": 0.6, "hubs": -hb["dry_twh"], "e_dry": -2.5, "t2dry": -HX_EFF, "h_htse": p["NUCLEAR_H2"]["htse"]["kwh_th_kg"]}, 0.0)
     # --- hydrogen (Mt)
-    r_ = {"h_pyro": -1, "h_ely": -1, "h_htse": -1, "h_si": -1, "htl": R["htl"]["h2_kg_t"] / 1e3, "pbtl": R["pbtl"]["h2_kg_t"] / 1e3,
+    keep = 1.0 - p["PYRO"]["h2_leak"]                                        # MX V3.0: 2% of what is made leaks, so the plants make it up
+    r_ = {"h_pyro": -keep, "h_ely": -keep, "h_htse": -keep, "h_si": -keep, "htl": R["htl"]["h2_kg_t"] / 1e3, "pbtl": R["pbtl"]["h2_kg_t"] / 1e3,
           "hefa": R["hefa"]["h2_kg_t"] / 1e3, "hemp_oil_fuel": R["hefa"]["h2_kg_t"] / 1e3, "sarg": SG["h2_kg_t"] / 1e3,
           "jet_up": JU["h2_kg_mwh"] / 1e3, "sarg_beach": SG["h2_kg_t"] / 1e3}
     for k in kh: r_[k] = S["htl_h2_kg_t"] / 1e3
@@ -525,11 +543,15 @@ def post(p, sc, x, lp_cost, eu, hb, rc, zec, bam_y):
     # MX V2.2: life-cycle factors by supply-chain case; heat plants (HTGR hubs, solar heat) charged on thermal output
     eta = I.HEAT_PLANT_ETA
     hub_th = x["hubs"] * hb["mwt"] * p["HTGR"]["cf"] * 8.76 / 1e3          # TWh_th of hub thermal output
+    # MX V2.8: liq_x = routes whose process electricity, heat and hydrogen the LP supplies and charges; liq_o = ethanol routes
+    liq_o = (x["atj"] * R["atj"]["mwh_per_bgal"] * R["atj"]["ci_g_mj"] + x["etoh_ldv"] * R["ethanol"]["mwh_per_bgal"] * R["ethanol"]["ci_cane"]) * 3.6 / 1e3
     liq_base = (x["htl"] * R["htl"]["mwh_t"] * R["htl"]["ci_g_mj"] + x["pbtl"] * R["pbtl"]["mwh_t"] * R["pbtl"]["ci_g_mj"]
                 + (x["hefa"] + x["hemp_oil_fuel"]) * R["hefa"]["mwh_t"] * R["hefa"]["ci_g_mj"]
                 + x["atj"] * R["atj"]["mwh_per_bgal"] * R["atj"]["ci_g_mj"] + x["etoh_ldv"] * R["ethanol"]["mwh_per_bgal"] * R["ethanol"]["ci_cane"]
                 + x["sarg"] * SG["htl_mwh_t"] * SG["ci_g_mj"] + kh_twh * S["htl_ci"]
                 + x["sarg_beach"] * SG["htl_mwh_t"] * p["BEACH_SARG"]["yield_factor"] * SG["ci_g_mj"]) * 3.6 / 1e3
+    liq_x = liq_base - liq_o; out["liquids_route_intensity_mt"] = dict(explicit_energy=liq_x, ethanol=liq_o, total=liq_base)
+    PY = p["PYRO"]; h2_leak = (x["h_ely"] + x["h_htse"] + x["h_si"]) * PY["h2_leak"] * PY["gwp_h2"]   # MX V2.8: same 2% leakage as pyrolysis H2
     pyro_em = x["h_pyro"] * h2_pyro_ci(p)
     gas_em = eu["gas_resid_twh"] * 3.6 * I.PETRO_CI["gas"] / 1e3
 
@@ -540,7 +562,8 @@ def post(p, sc, x, lp_cost, eu, hb, rc, zec, bam_y):
                      htgr_hubs=hub_th * L["nuclear"] * eta, fusion=x["fus"] * L["fusion"], storage=x["stor"] * L["storage"],
                      solar_heat=(x["csp_hi"] + x["csp_mid"]) * L["csp_e"] * eta)
         parts = {k: v / 1e3 for k, v in parts.items()}
-        return parts, dict(electricity=sum(parts.values()), pyrolysis_h2=pyro_em, liquids=liq_base * L["liq_mult"], residual_gas=gas_em)
+        return parts, dict(electricity=sum(parts.values()), pyrolysis_h2=pyro_em, liquids=liq_x * L["liq_mult_net"] + liq_o * L["liq_mult"], hydrogen_leakage=h2_leak,
+                           residual_gas=gas_em)
 
     case = p.get("LCA_CASE", "present")
     out["emissions_detail_mt"], out["emissions_mt"] = lca(case)
@@ -688,13 +711,13 @@ def main():
             sc = dict(next(s for s in SCENARIOS if s["name"] == nm)); sc["name"] = f"{nm}_{prog}"
             res[sc["name"]] = run_scenario(pp, sc)
     rows = [summary_row(r, petro) for r in res.values()]
-    with open(OUT / "mx24_scenarios.csv", "w", newline="") as f:
+    with open(OUT / "mx31_scenarios.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     eu = enduse_2050(base)
-    js = dict(version="MX V2.4", petroleum=petro, end_use=dict(el_twh=eu["el_total"], h2_mt=eu["h2_mt_direct"], liquids_twh=eu["liq_total"],
+    js = dict(version="MX V3.1", petroleum=petro, end_use=dict(el_twh=eu["el_total"], h2_mt=eu["h2_mt_direct"], liquids_twh=eu["liq_total"],
               jet_twh=eu["jet"], demand_2050=eu["demand"], demand_2023=eu["base"]),
               scenarios={k: {kk: vv for kk, vv in v.items() if kk not in ("x", "eu_el")} for k, v in res.items()})
-    (OUT / "MX24_Scenarios.json").write_text(json.dumps(js, indent=1, default=float))
+    (OUT / "MX31_Scenarios.json").write_text(json.dumps(js, indent=1, default=float))
     return base, petro, res
 
 

@@ -66,13 +66,17 @@ def demands(p, r):
 def cascade(p, r):
     src = sources(p, r); dem = demands(p, r)
     supply = {b: sum(v * band_split(t)[b] for v, t in src.values()) for b, _, _ in BANDS}
-    # band 1: dryers (Asparagopsis first, for the methane programme; then crops by value per MWh)
-    left = supply["dry"]; used = {}
+    # MX V2.5: band 0, nutrient evaporators (multi-effect, need >= 70 C supply); their last-effect condenser heat (~40 C) goes on
+    # to the shrimp and fish band. Electric vapour recompression covers what the cascade cannot.
+    NLp = I.NUTRIENT_LOOP; evap = r.get("nutrient_evap", dict(heat_twh=0.0))
+    hot = sum(v * band_split(t)["dry"] for v, t in src.values() if t >= NLp["med_top_c"])
+    evap_used = min(hot, evap["heat_twh"])
+    left = supply["dry"] - evap_used; used = {}
     take = min(left, dem["asp_dry_twh"]); used["asparagopsis_drying"] = take; left -= take
     for k in sorted(dem["crops"], key=lambda k: -dem["crop_meta"][k]["value_usd_per_mwh_rej"]):
         take = min(left, dem["crops"][k]); used["dry_" + k] = take; left -= take
     # band 2: shrimp then fish (unused dryer-band heat can serve them)
-    left += supply["aqua"]
+    left += supply["aqua"] + evap_used * NLp["med_condenser_return"]
     for k in ("shrimp", "fish"):
         take = min(left, dem[k + "_twh"]); used[k] = take; left -= take
     # band 3: Asparagopsis tanks
@@ -92,14 +96,20 @@ def cascade(p, r):
             fuel = twh / eff
             rows.append(dict(use=k, label=k.replace("_", " "), heat_twh=twh, fuel="gas", fuel_twh=fuel, co2_mt=fuel * GAS_CI,
                              fuel_cost_bn=fuel * gas_usd / 1e3))
-    heat_used = sum(used.values())
-    cost_bn = heat_used * (C["delivery_usd_mwh"] + C["hx_usd_mwh"]) / 1e3
     gen_ci = r["emissions_mt"]["electricity"] / r["el_generation_twh"]
+    if evap_used > 0:   # MX V2.5: MED on cascade heat in place of vapour recompression
+        el_saved = evap_used / (NLp["latent_mwh_t"] / NLp["med_effects"] * NLp["med_preheat"]) * (NLp["mvr_kwh_t"] - NLp["med_el_kwh_t"]) / 1e3
+        rows.insert(0, dict(use="nutrient_evaporation", label="nutrient evaporation (MED in place of MVR)", heat_twh=evap_used,
+                            fuel="electricity", fuel_twh=el_saved, co2_mt=el_saved * gen_ci,
+                            fuel_cost_bn=el_saved * NLp["elec_usd_mwh"] / 1e3))
+    heat_used = sum(used.values()) + evap_used
+    cost_bn = heat_used * (C["delivery_usd_mwh"] + C["hx_usd_mwh"]) / 1e3
     hp_el = hp_twh / I.ASP_HEAT["hp_cop"]
     tot = dict(supply_twh=sum(v for v, _ in src.values()), supply_by_source_twh={k: v for k, (v, _) in src.items()},
                supply_by_band_twh=supply, heat_used_twh=heat_used, heat_unused_twh=left,
                demand_twh=dict(asp_drying=dem["asp_dry_twh"], crops=sum(dem["crops"].values()), shrimp=dem["shrimp_twh"],
                                fish=dem["fish_twh"], asp_tanks=dem["asp_tank_twh"]),
+               evaporation_heat_twh=evap_used, evaporation_recycled_twh=evap_used * NLp["med_condenser_return"], evaporation_demand_twh=evap["heat_twh"], evaporation_hot_supply_twh=hot,
                heat_pump_twh=hp_twh, asp_tanks_from_cascade_twh=used["asparagopsis_tanks"], heat_pump_elec_twh=hp_el, heat_pump_cost_bn=hp_el * I.AGRIFOOD_TECH["elec_usd_mwh"] / 1e3,
                fuel_avoided_twh=sum(x["fuel_twh"] for x in rows), co2_avoided_mt=sum(x["co2_mt"] for x in rows) - hp_el * gen_ci,
                fuel_cost_avoided_bn=sum(x["fuel_cost_bn"] for x in rows), cascade_cost_bn=cost_bn)

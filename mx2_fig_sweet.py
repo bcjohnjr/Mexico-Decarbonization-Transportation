@@ -1,8 +1,8 @@
 """MX V2.2 Figures 5-7 and Supplementary Fig. 15.
 
-    python mx2_fig_sweet.py   -> MX24_Figure_5.tif (diesel and jet against 2026 prices), MX24_Figure_S19.tif (sweet spots),
-                                 MX24_Figure_7.tif (prospective emissions), MX24_Figure_S15.tif (desert reclamation screen)
-Reads MX24_SweetSpot.json, MX24_Desert.json and the mx24_sweet_*.csv files. Labels sit beside marks, never on them."""
+    python mx2_fig_sweet.py   -> MX31_Figure_5.tif (diesel and jet against 2026 prices), MX31_Figure_S19.tif (sweet spots),
+                                 MX31_Figure_7.tif (prospective emissions), MX31_Figure_S15.tif (desert reclamation screen)
+Reads MX31_SweetSpot.json, MX31_Desert.json and the mx31_sweet_*.csv files. Labels sit beside marks, never on them."""
 import csv, json
 from pathlib import Path
 import numpy as np
@@ -32,7 +32,7 @@ def knee(front):
 
 # ------------------------------------------------------------------------------- Figure 5: diesel and jet against 2026 prices
 def fig5():
-    J = json.loads((OUT / "MX24_SweetSpot.json").read_text()); D = J["diesel"]; C = J["comparators_2026"]
+    J = json.loads((OUT / "MX31_SweetSpot.json").read_text()); D = J["diesel"]; C = J["comparators_2026"]
     fc = {r["model"]: r for r in J["fuel_costs"]}
     fig = plt.figure(figsize=(7.2, 6.6)); gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.05], hspace=0.7, wspace=0.75)
     # a: diesel (MXN per litre); MX V2.2: marginal cost, then delivered with logistics and station margin (low-central-high)
@@ -74,12 +74,12 @@ def fig5():
     ax.set_xlabel("USD per litre"); ax.set_xlim(0, max(i[1] for i in items) * 1.06)
     ax.set_title("Renewable jet costs more than 2026 fossil jet but half as much as SAF", fontsize=8)
     letter(ax, "c", dx=-0.32)
-    return fig, "MX24_Figure_5.tif"
+    return fig, "MX31_Figure_5.tif"
 
 
 # ------------------------------------------------------------------------------- Figure 6: sweet spots
 def fig6():
-    J = json.loads((OUT / "MX24_SweetSpot.json").read_text())
+    J = json.loads((OUT / "MX31_SweetSpot.json").read_text())
     fig = plt.figure(figsize=(7.2, 7.4)); gs = fig.add_gridspec(2, 2, hspace=0.55, wspace=0.34, bottom=0.2)
     fr = J["pyrolysis_frontier"]; kn = knee(fr); g = [r["gas_bcfd"] for r in fr]
     ax = fig.add_subplot(gs[0, 0])
@@ -97,7 +97,7 @@ def fig6():
     ax.legend(handles=[Line2D([], [], color=MC["SDG"], marker="s", ms=3, label="SDG, 2.3% leakage"),
                        Line2D([], [], color=MC["CP"], ls="--", label="CP with solar heat, no gas")], loc="upper left", fontsize=6.5)
     ax.set_title("Emissions rise with gas use", fontsize=8); letter(ax, "b")
-    fg = rows("mx24_sweet_fusion.csv"); ax = fig.add_subplot(gs[1, 0])
+    fg = rows("mx31_sweet_fusion.csv"); ax = fig.add_subplot(gs[1, 0])
     lco = sorted({r["fusion_lcoe"] for r in fg}); cmap = plt.get_cmap("viridis")
     for i, l in enumerate(lco):
         rr = [r for r in fg if r["fusion_lcoe"] == l]
@@ -108,7 +108,7 @@ def fig6():
     ax.legend(fontsize=6, ncol=2, loc="upper left", title="Fusion cost", title_fontsize=6.5)
     ax.set_ylim(min(r["change_vs_cp_bn"] for r in fg) - 0.6, max(r["change_vs_cp_bn"] for r in fg) * 1.7)
     ax.set_title("Fusion pays only below about USD 65/MWh", fontsize=8); letter(ax, "c")
-    sg = rows("mx24_sweet_sargassum.csv"); ax = fig.add_subplot(gs[1, 1]); S = J["sargassum"]
+    sg = rows("mx31_sweet_sargassum.csv"); ax = fig.add_subplot(gs[1, 1]); S = J["sargassum"]
     for sup, ls, lab in (("Mexico2026", ":", f"Collected in 2026 ({S['collected_2026_mt_dry']:.3f} Mt dry)"),
                          ("Mexico", "-", "Mexican beaches scaled up (0.10 Mt dry)"), ("Caribbean", "--", "Wider Caribbean, shipped (0.50 Mt dry)")):
         rr = [r for r in sg if r["supply"] == sup and r["model"] == "CP" and r["gate_fee_usd_t_wet"] > 0]
@@ -121,15 +121,16 @@ def fig6():
     ax.set_xlabel("Gate fee paid to the processor (USD per wet tonne)"); ax.set_ylabel("Saving in system cost (USD billion/yr)")
     ax.legend(fontsize=6, loc="upper left", bbox_to_anchor=(-0.15, -0.2), ncol=1)
     ax.set_title(f"Beach Sargassum enters at a gate fee of USD {be:.0f}/t", fontsize=8); letter(ax, "d")
-    return fig, "MX24_Figure_S19.tif"
+    return fig, "MX31_Figure_S19.tif"
 
 
 # ------------------------------------------------------------------------------- Figure 7: prospective emissions
 def fig7():
-    J = json.loads((OUT / "MX24_SweetSpot.json").read_text()); P = J["prospective_emissions"]
+    J = json.loads((OUT / "MX31_SweetSpot.json").read_text()); P = J["prospective_emissions"]
     cases = [("present", "Present\nsupply chains"), ("partial", "Partly\ndecarbonized"), ("deep", "Deeply\ndecarbonized")]
     comp = [("electricity", "Electricity and heat plants (life cycle)", OKABE["sky"], ""),
             ("liquids", "Liquid-fuel routes", OKABE["green"], "//"), ("pyrolysis_h2", "Shale-gas methane for pyrolysis", OKABE["orange"], ".."),
+            ("hydrogen_leakage", "Leaked electrolytic hydrogen", OKABE["vermilion"], "xx"),
             ("residual_gas", "Residual pipeline gas", "#B0B0B0", "")]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 4.4), gridspec_kw=dict(width_ratios=[1.75, 1], wspace=0.30))
     ax = axs[0]; w = 0.26; x = np.arange(len(MODELS))
@@ -142,9 +143,7 @@ def fig7():
             bottom += v
     ax.set_xticks(x); ax.set_xticklabels([f"{SH[k]}\nP  Pa  D" for k in MODELS], fontsize=7)
     ax.set_ylabel("Transport emissions (Mt CO$_2$e/yr)")
-    ax.set_title(f"Deep supply-chain decarbonization cuts every model to "
-                 f"{min(r['total'] for r in P if r['case'] == 'deep' and r['model'] in MODELS):.0f}-"
-                 f"{max(r['total'] for r in P if r['case'] == 'deep' and r['model'] in MODELS):.0f} Mt", fontsize=8)
+    ax.set_title("Annual model, pyrolysis carbon stored", fontsize=8)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.17), ncol=1, fontsize=6.5)
     letter(ax, "a")
     ax = axs[1]; ks = ["SDG", "HTG"]; book = [("total", "Carbon stored", ""), ("total_with_eol_carbon", "End-of-life oxidation", "//"),
@@ -163,12 +162,12 @@ def fig7():
                       [Line2D([], [], color=MC["CP"], marker="o", ls="--", label="CP (no pyrolysis carbon)")],
               loc="upper left", bbox_to_anchor=(-0.1, -0.12), ncol=2, fontsize=6)
     letter(ax, "b")
-    return fig, "MX24_Figure_7.tif"
+    return fig, "MX31_Figure_7.tif"
 
 
 # ------------------------------------------------------------------------------- Supplementary Fig. 15: desert reclamation
 def figS15():
-    Dj = json.loads((OUT / "MX24_Desert.json").read_text()); w = {r["model"]: r for r in Dj["water"]}["CP"]
+    Dj = json.loads((OUT / "MX31_Desert.json").read_text()); w = {r["model"]: r for r in Dj["water"]}["CP"]
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.3), gridspec_kw=dict(width_ratios=[1.35, 1], wspace=0.85))
     ax = axs[0]
     tech = [("Reverse osmosis", w["ro_usd_m3"], OKABE["blue"]), ("MED, HTGR condenser heat", w["med_htgr_reject_usd_m3"], OKABE["vermilion"]),
@@ -194,7 +193,7 @@ def figS15():
     ax.legend(handles=[Patch(fc="white", ec="k", label="HTL char (30 t/ha)"), Patch(fc="white", ec="k", hatch="xx", label="Pyrolysis carbon (50 t/ha)")],
               loc="upper left", bbox_to_anchor=(0.0, -0.12), fontsize=6)
     letter(ax, "b")
-    return fig, "MX24_Figure_S15.tif"
+    return fig, "MX31_Figure_S15.tif"
 
 
 def main():

@@ -1,0 +1,7 @@
+crop,revenue_usd_ha,non_water_cost_usd_ha,water_m3_ha,affordable_water_usd_m3,ro_water_bill_usd_ha,viable_with_ro
+"Berries (macrotunnel, drip)",60000.0,40000.0,6500.0,3.076923076923077,6790.538094346894,True
+"Fresh tomato (shade house, drip)",30000.0,20000.0,7000.0,1.4285714285714286,7312.887178527424,True
+Asparagus (drip),15000.0,8000.0,9000.0,0.7777777777777778,9402.283515249545,False
+Wheat (irrigated),1800.0,1200.0,6500.0,0.09230769230769231,6790.538094346894,False
+Maize grain (irrigated),2200.0,1500.0,8000.0,0.0875,8357.585346888485,False
+Bamboo or energy grass for HTL,900.0,500.0,10000.0,0.04,10446.981683610606,False

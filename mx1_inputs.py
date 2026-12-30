@@ -494,7 +494,7 @@ SOURCES.update({
 # converted with pvlib [S86] and a calibrated wind model (mx3_weather.py, mx3_calibrate.py, mx3_profiles.py).
 import json as _json
 from pathlib import Path as _Path
-_REN = _json.loads((_Path(__file__).resolve().parent / "mx24_renewables.json").read_text())
+_REN = _json.loads((_Path(__file__).resolve().parent / "mx31_renewables.json").read_text())
 CF_V22 = dict(cf_pv=ELEC["cf_pv"], cf_onw=ELEC["cf_onw"], cf_fixed=ELEC["cf_fixed"], cf_float=ELEC["cf_float"])   # V2.2 assumptions
 ELEC.update(cf_pv=_REN["cf_mean"]["pv"], cf_onw=_REN["cf_mean"]["onw"], cf_fixed=_REN["cf_mean"]["osw_fixed"],
             cf_float=_REN["cf_mean"]["osw_float"])
@@ -515,7 +515,7 @@ SOURCES.update({
 # Low-temperature heat from every plant is cascaded: crop and seaweed dryers (60-80 C) -> covered shrimp and fish tanks (29 and
 # 24 C) -> Asparagopsis tanks (22-26 C). Tank heat needs come from 2010-2025 ERA5 weather at the cascade sites (mx4_sitetemps.py).
 import csv as _csv
-SITE_HEAT = {r["site"]: r for r in _csv.DictReader(open(_Path(__file__).resolve().parent / "mx24_site_heating.csv"))}
+SITE_HEAT = {r["site"]: r for r in _csv.DictReader(open(_Path(__file__).resolve().parent / "mx31_site_heating.csv"))}
 CASCADE = dict(
     # heat sources (fraction of input recoverable as 55-90 C water)
     ely_heat_frac=0.15, ely_supply_c=60.0,        # [S94] PEM waste heat 57-62 C; system efficiency +14-15 points when used
@@ -575,3 +575,148 @@ SOURCES.update({
     "S98": "Seafood Watch (2020) report 657 and Omega Azul (2023, ~US$3.7 M on 260-270 t): Mexican yellowtail farmed in net pens.",
     "S99": "University of Queensland (11 Jul 2023): 300-day Wagyu feedlot trial, 28% enteric methane abatement (industry trial).",
 })
+
+# ------------------------------------------------------------------------------------------------ MX V2.5 (regional nutrient loop)
+# HTL plants sit at the seven hub sites (CASCADE note), so residue nutrients leave their fields. V2.5 tracks them by region,
+# concentrates the HTL aqueous phase with waste heat (multi-effect evaporation) or electricity (vapour recompression), and
+# hauls the concentrate and char back, or buys fertilizer instead, whichever costs less in each region.
+NUTRIENT_LOOP = dict(
+    ap_t_per_t=4.5,               # [A] HTL aqueous phase per t dry feed (slurry at ~15% solids, water recycled once)
+    ap_dissolved_frac=0.03,       # [A] dissolved solids (organics + salts) in the aqueous phase
+    conc_solids=0.25,             # [A] concentrate leaves the evaporator as a pumpable slurry at 25% solids
+    split_aq=(0.50, 0.10, 0.65),  # [S100][S101][A] share of feed N, P, K that ends in the aqueous phase
+    split_char=(0.10, 0.70, 0.05),  # [S100][A] share in the char / solid residue (P goes with Ca, Mg, metals); sums = NPK_RECOVERY htl
+    n_keep_acid=0.95, n_keep_plain=0.70,   # [S102][S105] evaporation strips up to 30% of N unless acidified to pH < 6
+    acid_kg_per_t_ap=5.0, acid_usd_t=120.0,   # [A] sulfuric acid dose and delivered price (adds sulfate, a nutrient)
+    latent_mwh_t=0.63, med_effects=4, med_preheat=1.10,   # [S103] steam per t evaporated ~1/n for n effects
+    med_el_kwh_t=3.0, mvr_kwh_t=30.0,   # [A] pumps and vacuum for MED; electric vapour recompression as the backup
+    med_top_c=70.0, med_condenser_c=40.0, med_condenser_return=0.90,   # [S104] MED on 70-80 C waste heat; last-effect heat reused
+    treat_usd_m3=2.0,             # [A] treatment of high-strength aqueous phase avoided when its water is evaporated and reused
+    condensate_usd_m3=0.5,        # [A] value of the clean condensate as HTL process water
+    load_usd_t=4.0, rail_usd_tkm=0.03, truck_usd_tkm=0.09, last_mile_km=40.0,   # [A] electrified rail trunk, truck to fields
+    spread_slurry_usd_t=4.0, spread_char_usd_t=6.0,   # [A] field application
+    char_moisture=0.10, soil_carbon_upkeep_usd_t=4.0,  # [A] residue-removal soil-carbon allowance kept from V2.4's adder
+    elec_usd_mwh=65.0,            # [A] delivered electricity for the option choice (V2.4 delivered price ~65.6 USD/MWh)
+    marine_km=200.0,              # [A] coastal hub to the nearest farm region, for seaweed concentrate and char
+    p_scarcity_mult=3.0, k_scarcity_mult=2.0,   # [A] phosphate and potash price shock sensitivity
+    old_field_adder=(12.0, 14.0), # V2.4 adder in crop-residue tiers 1-2 (nutrient replacement + soil carbon), replaced here
+)
+# land tiers taken from fields or forests (replacement owed); the rest are processing residues already off the field
+FIELD_TIERS = (0, 1, 4, 6, 13, 14, 15)
+# (region, states, share of field-residue nutrients, HTL hub, rail km to the hub) [S106][A]
+NUTRIENT_REGIONS = [
+    ("Northwest", "Sinaloa, Sonora, Baja California, Nayarit", 0.24, "El Salto (Jalisco)", 700.0),
+    ("Bajio-West", "Jalisco, Guanajuato, Michoacan, Queretaro, Aguascalientes", 0.27, "El Salto / Salamanca", 130.0),
+    ("Centre", "Mexico State, Puebla, Hidalgo, Tlaxcala, Morelos", 0.12, "Tula", 110.0),
+    ("North-Northeast", "Tamaulipas, Chihuahua, Nuevo Leon, Coahuila, Zacatecas, Durango, SLP", 0.17, "Cadereyta", 420.0),
+    ("Gulf-Yucatan", "Veracruz, Tabasco, Campeche, Yucatan, Quintana Roo", 0.12, "Tuxpan / Dos Bocas", 160.0),
+    ("South", "Chiapas, Oaxaca, Guerrero", 0.08, "Salina Cruz", 260.0),
+]
+SOURCES.update({
+    "S100": "Stablein MJ, Aierzhati A, Watson J, Si B, Zhang Y (2020), HTL of food wastes (NSF PAR 10249331): HTL yields a metal- "
+            "and phosphorus-rich solid phase and a nutrient-rich, toxic aqueous phase.",
+    "S101": "Leeds (White Rose eprint 93010): hydrothermal processing of manure, microalgae and digestate; N in the aqueous phase as "
+            "organic-N and NH3-N; P extraction depends strongly on conditions.",
+    "S102": "Aalborg University PhD thesis (continuous HTL, aqueous-phase recirculation): evaporating the aqueous phase removed "
+            "up to 30 wt% of total nitrogen.",
+    "S103": "GEA evaporation technology: steam per t evaporated 1, 0.5, 0.33, 0.25 for 1-4 effects; MVR recycles all vapour.",
+    "S104": "TU Delft repository: 2-effect MED pilot (Lampedusa) run entirely on 70-80 C diesel-engine waste heat.",
+    "S105": "Acidified digestate dried kept 1.3-1.5x more total N (J. Environ. Manage. 2023, 336:117664); alum or H2SO4 retain "
+            "ammonium during thermal drying (Liu, Jensen, Muller-Stover 2021, Nitrogen 2:19).",
+    "S106": "INIFAP Rev. Mex. Cienc. Agric.: Sinaloa >6.6 Mt maize in 2023, 24.2% of national production; SIAP via CEIEG Sinaloa.",
+})
+
+# ------------------------------------------------------------------------------------------------ MX V2.6-V2.7 (nine national models, health)
+# Published results of the eight companion national models (same author group and method family), each on its own cost basis.
+# low = 2025 petroleum prices; high = 2026 (or the study's higher-price) petroleum. sys / pet in the model's own currency, bn a year.
+# tech: "learning" = 2050 target costs, "reference" = reference technology costs. own = incremental vehicle ownership in the cost.
+COMPANION_COMMITS = {'bily_us': 'e4507261', 'bily_cn': 'c16dde60', 'bily_ru': 'a824947f', 'bily_ca': '0abfabba', 'bily_es': 'f2a81f21', 'bily_uk': '70831fe8', 'bily_fr': '5a3ef9ed', 'bily_au': 'be689785'}   # MX V3.0: git commit of each public companion repository on 28 Dec 2026. The U.S. reference result is V9.18 (68e89a5b); V9.19 overlays it and adds the target-cost case
+CROSS_COUNTRY = [
+    dict(country="United States", model="V9.18", ref="bily_us", cur="US$", sys=667.1, pet_low=676.3, pet_high=1007.7, tech="reference", own=True,
+         note="saves US$9.2 bn at late-2025 prices and US$340.6 bn in the higher-price scenario"),
+    dict(country="United States", model="V9.19, target costs", ref="bily_us", cur="US$", sys=445.45, pet_low=676.3, pet_high=None, tech="learning", own=True,
+         note="upper case: 75% progress to lower-cost endpoints saves US$231 bn at late-2025 prices", second=True),
+    dict(country="China", model="CN v1.7", ref="bily_cn", cur="US$", sys=322.28, pet_low=400.20, pet_high=547.03, tech="reference", own=True,
+         note="conservative resource case saves 2.7%"),
+    dict(country="Russia", model="V17", ref="bily_ru", cur="US$", sys=82.8, pet_low=62.6, pet_high=None, tech="reference", own=True,
+         note="owner-inclusive solution US$20.2 bn dearer; percentage uses the repository's petroleum reference (US$62.6 bn)"),
+    dict(country="Canada", model="V7", ref="bily_ca", cur="CAD ", sys=87.23, pet_low=84.21, pet_high=144.06, tech="learning", own=True,
+         note="with HTGR extension; the fully renewable winter-inclusive system costs CAD 90.51 bn (+7.5% / -37.2%)"),
+    dict(country="Australia", model="Dec 2026", ref="bily_au", cur="A$", sys=80.0, pet_low=64.7, pet_high=87.0, tech="learning", own=True,
+         note="hourly verified; 27% cheaper at October-2026 prices (A$109.5 bn); median of draws A$89.8 bn"),
+    dict(country="Spain", model="V24.0", ref="bily_es", cur="EUR ", sys=54.18, pet_low=39.86, pet_high=60.27, tech="learning", own=True,
+         note="optimistic design; high basis is the September-2026 road-price peak"),
+    dict(country="United Kingdom", model="v1.0.0", ref="bily_uk", cur="GBP ", sys=56.2, pet_low=37.0, pet_high=64.5, tech="learning", own=True,
+         note="keeps half of jet fuel fossil; fully renewable aviation GBP 89.5 bn; median of draws GBP 68.4 bn"),
+    dict(country="France", model="Nov 2026", ref="bily_fr", cur="EUR ", sys=None, pet_low=None, pet_high=None, tech="learning", own=None,
+         note="no whole-system total: heavy trucks EUR 11.1 bn against EUR 14.4 bn for diesel trucks (-23%)"),
+]
+# Mexican petroleum at average-2025 prices, for the comparison only [S111-S113]. MX V2.8: means of Pemex's 12 monthly retail prices, and
+# the excise actually charged: the full 2025 quota less the weekly stimulus published in the DOF, averaged over 365 days.
+IEPS_STIMULUS_2025 = [   # (days, regular gasoline, diesel) pesos per litre [S112]
+    (10, 6.4555 - 6.2252, 0.0259), (7, 0.9298, 0.9163), (7, 1.3756, 1.9039), (7, 1.2463, 2.0690), (7, 0.8485, 1.1860), (7, 0.9421, 1.0936),
+    (7, 1.0924, 1.2340), (7, 0.9064, 1.0062), (7, 0.4618, 0.6872), (7, 0.2069, 0.2746), (14, 0.0, 0.0), (7, 0.0359 * 6.4555, 0.0),
+    (7, 0.7143, 0.0197)]   # 5-11 April; none from 12 April
+_st = [sum(w[0] * w[n] for w in IEPS_STIMULUS_2025) / 365.0 for n in (1, 2)]
+RETAIL_2025 = dict(magna_mxn_l=23.70, diesel_mxn_l=26.19, ieps_magna=6.4555 - _st[0], ieps_diesel_effective=7.0946 - _st[1],
+                   vat=0.16, fx=19.3, jet_usd_l=90.0 / 158.987, other_scale=0.70)   # other_scale [A]: fuel oil and LPG against Nov 2026
+SOURCES.update({
+    "S111": "Pemex, Indicadores Petroleros, public prices of petroleum products: means of 12 monthly observations of 2025, regular 23.70 "
+            "and diesel 26.19 pesos/L as computed by the referee; January 24.27/26.13, February 24.15/26.13, March 23.67/26.09 and "
+            "December 23.61/26.42 checked against the published table.",
+    "S112": "SHCP Acuerdos, DOF, January-April 2025 (weekly stimulus amounts); full 2025 quotas 6.4555 (regular) and 7.0946 (diesel) "
+            "pesos/L; ten weeks to 14 March, two more from 29 March to 11 April, none afterwards (Milenio, Dec 2025).",
+    "S113": "CEFP (12 Dec 2025), Banxico FIX average for 2025 to date 19.3 pesos per US dollar."})
+# MX V2.7: life-cycle emissions of what the hourly dispatch adds [A] unless sourced; (present, partial, deep) supply chains
+FIRM_LCA = dict(batt_kg_kwh=(75.0, 50.0, 25.0),        # [S114] 61-106 kg CO2e per kWh of cells for present production
+                turbine_kg_kw=(100.0, 80.0, 60.0),     # [A] plant materials of open-cycle turbines
+                cavern_kg_kg=(5.0, 4.0, 3.0), cavern_life=30,   # [A] leaching, wells, compressors and cushion gas per kg of working capacity
+                fert_kg_kg=dict(n=(3.5, 2.6, 1.75), p=(2.5, 1.9, 1.25), k=(0.7, 0.5, 0.35)),   # [A] per kg of N, P, K bought
+                rail_kg_tkm=(0.02, 0.015, 0.01),       # [A] slurry and char haulage
+                ely_kg_kw=(100.0, 80.0, 60.0), ely_cf=0.60, ely_life=20,     # [A] MX V2.8: electrolysers, main and dedicated, per kW of input
+                pyro_kg_kw=(100.0, 80.0, 60.0), pyro_cf=0.93, pyro_life=25)  # [A] MX V2.8: pyrolysis plants, per kW of hydrogen
+# MX V2.8: boundary of liquid-fuel emissions. The LP already supplies (and charges) the electricity, heat and hydrogen of these routes, so
+# the process-energy component of their route intensity is left out; ethanol routes keep it (their steam and power are not in the LP).
+LIQ_EXPLICIT_ENERGY = ("htl", "pbtl", "hefa", "hemp_oil_fuel", "sarg", "sarg_beach", "seaweed")
+for _c, _i in (("present", None), ("partial", 1), ("deep", 2)):
+    LCA_CASES[_c]["liq_mult_net"] = sum(v[0] * (1.0 if _i is None else v[_i]) for n, v in LIQ_COMPONENTS.items() if n != "process_energy")
+SOURCES["S114"] = ("Emilsson E, Dahllof L (2019) Lithium-ion vehicle battery production, IVL report C444: 61-106 kg CO2e per kWh.")
+# Mexico public finance, 2026 [S107-S110]
+HEALTH = dict(health_function_2026_mxn_bn=996.528, health_share_gdp=0.026, who_target_share_gdp=0.06,
+              ieps_fuels_2026_mxn_bn=473.279, sus_start="1 January 2027")
+SHALE.update(years_note="studied basins (Burgos, Sabinas-Burro-Picachos) at the gas models' draw")
+SOURCES.update({
+    "S107": "CIEP (7 Oct 2025) Gasto en salud para 2026: public health function 996,528 million pesos, 2.6% of GDP; WHO guide 6%.",
+    "S108": "Ley de Ingresos de la Federacion 2026 (DOF 7 Nov 2025), art. 1: IEPS on motor fuels 473,279.1 million pesos.",
+    "S109": "Diario Oficial de la Federacion (17 Apr 2026): Decreto por el que se crea el Servicio Universal de Salud del Gobierno "
+            "de Mexico; operation begins 1 January 2027 under lineamientos published 11 Dec 2026 (Infobae, 23 Dec 2026).",
+    "S110": "El Imparcial / Expansión (Aug 2026): voluntary caps keep regular gasoline below 24 and diesel below 27 pesos per litre.",
+})
+
+# ------------------------------------------------------------------------------------------------ MX V3.0: battery-car prices
+# What a battery car costs to own against a petrol car, built from prices instead of assumed. All prices are list prices of entry versions.
+CNY_USD = 6.66            # 65,900 yuan = US$9,900 [S115]
+VEHICLE_PRICE = dict(
+    segments=dict(
+        small=dict(bev="BYD Seagull / Dolphin Mini (30 kWh)", china_cny=65900.0, mexico_mxn=399800.0,            # [S115][S116]
+                   petrol={"Nissan March": 295990.0, "Hyundai Grand i10": 290400.0}),                             # [S117]
+        small_suv=dict(bev="BYD Yuan Up / Yuan Pro (45 kWh)", china_cny=81800.0, mexico_mxn=579800.0,             # [S118]
+                       petrol={"Nissan Kicks": 562990.0, "Chevrolet Groove": 427800.0})),                         # [S118]
+    vat_china=0.13, vat_mexico=0.16, duty_2026=0.50,                                                              # [S119]
+    ship_usd=1500.0, margin=0.10,          # [A] freight, insurance and homologation; extra importer margin on a duty-free car
+    local_cost_ratio=1.20,                 # [A] factory cost in Mexico against China, for a car built in Mexico
+    life_yr=15, rate=0.07, km_yr=12000.0,  # [A]
+    maint_saving_usd_km=(10.1 - 6.1) / 100 / 1.609344, maint_mexico=0.5)   # [S120]; [A] Mexican workshop costs at half the U.S. level
+MX_AUTO = dict(production_2025=3_953_494, sales_2025=1_500_000)            # [S121]; sales "more than 1.5 million"
+SOURCES.update({
+    "S115": "Electrek (20 Oct 2026): second-generation BYD Seagull in China from 65,900 yuan (about US$9,900) before the trade-in offer.",
+    "S116": "BYD Mexico configurator via bydtoday.com (3 Nov 2026) and autocifras.com (Nov 2026): Dolphin Mini 399,800 pesos (300 km).",
+    "S117": "todosobreautos.com, manufacturers' list prices checked Oct-Nov 2026: Nissan March 295,990; Hyundai Grand i10 290,400 pesos.",
+    "S118": "Yuan Up 401-km version 81,800 yuan (Gumtree/CnEVPost, Sep 2026); Yuan Pro EV 579,800 pesos (BYD dealer, Oct 2026); Nissan "
+            "Kicks 562,990 and Chevrolet Groove 427,800 pesos (list, Nov-Dec 2026).",
+    "S119": "Decree of 29 Dec 2025, Diario Oficial de la Federacion: 50% duty on new electric cars (8703.80.01) from countries without a "
+            "trade agreement, from 1 Jan 2026 (20% before).",
+    "S120": "Burnham A et al. (2021) ANL/ESD-21/4: scheduled maintenance 6.1 US cents per mile for battery and 10.1 for petrol cars.",
+    "S121": "INEGI RAIAVL, Jan-Dec 2025: 3,953,494 light vehicles made; more than 1.5 million sold in Mexico.",
+    "S122": "IEA, Global EV Outlook 2026: battery cars in Mexico almost at price parity with petrol cars in 2025, before the 50% duty; "
+            "Chinese models about 10% cheaper than the average petrol car; 70% of battery cars sold in China cheaper than petrol equivalents."})
